@@ -1,6 +1,6 @@
 /* =========================================================
    Personaje señalando el programa
-   Asoma desde atrás de las tarjetas (lado derecho) y las señala.
+   Entra desde el costado derecho, detrás de las tarjetas, y las señala.
    ========================================================= */
 
 .program-head { position: relative; }
@@ -42,15 +42,19 @@
 /* ---------- Animación (solo si no se pidió reducir movimiento) ---------- */
 .js-anim .pj-point img {
   opacity: 0;
-  transform: translate(25%, 75%) rotate(12deg);
+  transform: translateX(130%) rotate(12deg);
 }
 .js-anim .pj-point.is-in img {
   animation:
-    pj-pop 0.85s cubic-bezier(0.3, 1.35, 0.5, 1) both,
-    pj-present 3.4s ease-in-out 1s infinite;
+    pj-pop 1s cubic-bezier(0.25, 0.8, 0.35, 1) 0.6s both,
+    pj-present 3.4s ease-in-out 1.8s infinite;
 }
 @keyframes pj-pop {
-  from { opacity: 0; transform: translate(25%, 75%) rotate(12deg); }
+  /* entra desde el costado derecho, se pasa un poco inclinándose y se acomoda */
+  from { opacity: 0; transform: translateX(130%) rotate(12deg); }
+  25%  { opacity: 1; }
+  65%  { opacity: 1; transform: translateX(-7%) rotate(-7deg); }
+  85%  { opacity: 1; transform: translateX(2%) rotate(2deg); }
   to   { opacity: 1; transform: none; }
 }
 @keyframes pj-present {
