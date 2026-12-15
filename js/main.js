@@ -19,6 +19,14 @@ const CONFIG = {
     s: root.querySelector("[data-s]"),
   };
   const pad = (n) => String(n).padStart(2, "0");
+  // Cambia el número y lo hace "girar" como un cuentakilómetros
+  function set(el, v) {
+    if (el.textContent === v) return;
+    el.textContent = v;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
+  }
 
   function tick() {
     const diff = target - Date.now();
@@ -29,10 +37,10 @@ const CONFIG = {
       return;
     }
     const s = Math.floor(diff / 1000);
-    out.d.textContent = pad(Math.floor(s / 86400));
-    out.h.textContent = pad(Math.floor((s % 86400) / 3600));
-    out.m.textContent = pad(Math.floor((s % 3600) / 60));
-    out.s.textContent = pad(s % 60);
+    set(out.d, pad(Math.floor(s / 86400)));
+    set(out.h, pad(Math.floor((s % 86400) / 3600)));
+    set(out.m, pad(Math.floor((s % 3600) / 60)));
+    set(out.s, pad(s % 60));
   }
   const timer = setInterval(tick, 1000);
   tick();

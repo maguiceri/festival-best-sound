@@ -1,0 +1,354 @@
+/* =========================================================
+   Festival Best Sound — animaciones (temática autos/carreras)
+   Todo se desactiva con "reducir movimiento" del sistema:
+   la clase .js-anim solo se agrega si el usuario no lo pidió.
+   ========================================================= */
+
+/* Evita scroll lateral mientras los elementos esperan para entrar */
+main { overflow-x: clip; }
+
+/* ---------- Semáforo de largada (solo inicio, 1 vez por visita) ---------- */
+.start-lights {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.5rem;
+  background: #000;
+  cursor: pointer;
+  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.3, 1);
+  clip-path: inset(0 0 0 0);
+}
+.start-lights.is-out { clip-path: inset(0 0 100% 0); }
+.start-lights__rig {
+  display: flex;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: clamp(0.75rem, 2vw, 1.1rem);
+  background: #111;
+  border: 3px solid #2a2a2a;
+  border-radius: 12px;
+}
+.start-lights__col {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #050505;
+  border-radius: 999px;
+}
+.start-lights__col i {
+  display: block;
+  width: clamp(34px, 9vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2a0606;
+  transition: background-color 0.08s, box-shadow 0.08s;
+}
+.start-lights__col.on i {
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, var(--red) 60%);
+  box-shadow: 0 0 24px 6px rgba(218, 13, 13, 0.75);
+}
+.start-lights p {
+  margin: 0;
+  font-weight: 800;
+  font-style: italic;
+  font-variation-settings: "wdth" 130;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.start-lights small {
+  color: #666;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.start-lights.is-go p { color: var(--sky); transform: scale(1.15); transition: transform 0.2s; }
+
+/* ---------- Header: entra + auto que avanza con el scroll ---------- */
+.js-anim .site-header { animation: header-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+@keyframes header-in { from { transform: translateY(-100%); } }
+
+.road {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -3px;
+  height: 3px;
+  pointer-events: none;
+}
+.road__trail {
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  background: var(--sky);
+  box-shadow: 0 0 8px var(--sky);
+}
+.road__car {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 46px;
+  height: 18px;
+  transform: translateX(calc(var(--p, 0) * (100vw - 46px)));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+}
+.road__car .wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc(var(--p, 0) * 7200deg));
+}
+.road__car .exhaust {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.is-scrolling .road__car .exhaust { opacity: 1; animation: puff 0.35s linear infinite; }
+@keyframes puff {
+  from { transform: translateX(0); opacity: 0.8; }
+  to   { transform: translateX(-8px); opacity: 0; }
+}
+
+/* ---------- Fondo de neumático que "rueda" con el scroll ---------- */
+.js-anim .tex-tire { background-position: 0 calc(var(--scroll, 0) * -0.35px); }
+
+/* ---------- Hero ---------- */
+.speedlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.speedlines span {
+  position: absolute;
+  left: 0;
+  width: 28%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%);
+  animation: streak var(--t, 1.6s) linear var(--dl, 0s) infinite;
+}
+.speedlines span:nth-child(3n) { background: linear-gradient(90deg, transparent, rgba(218, 13, 13, 0.7), transparent); height: 3px; }
+.speedlines span:nth-child(4n) { background: linear-gradient(90deg, transparent, rgba(75, 189, 246, 0.5), transparent); }
+@keyframes streak { to { transform: translateX(480%); } }
+
+/* Banderas a cuadros flameando */
+.js-anim .hero__flag { animation: flutter 3.2s ease-in-out infinite; }
+.js-anim .hero__flag--br { animation-delay: -1.6s; }
+@keyframes flutter {
+  0%, 100% { transform: rotate(-10deg) skewY(0deg); }
+  50%      { transform: rotate(-8deg) skewY(-3deg); }
+}
+
+/* Glow rojo que respira (luces de freno) */
+.js-anim .hero::before { animation: brake 4s ease-in-out infinite; }
+@keyframes brake { 50% { opacity: 0.7; } }
+
+/* Secuencia de entrada del hero (espera la señal .is-go) */
+.js-anim .hero__logo,
+.js-anim .hero__plus,
+.js-anim .hero__cause,
+.js-anim .hero__tagline,
+.js-anim .hero__date,
+.js-anim .hero__where,
+.js-anim .countdown__label,
+.js-anim .countdown__cell,
+.js-anim .hero__support,
+.js-anim .hero__ctas .btn {
+  opacity: 0;
+  animation: none;
+}
+.js-anim.is-go .hero__logo {
+  animation: logo-drive 1s cubic-bezier(0.15, 0.85, 0.25, 1.15) both;
+}
+@keyframes logo-drive {
+  0%   { opacity: 0; transform: translateX(-70vw) skewX(-25deg); filter: blur(10px); }
+  60%  { opacity: 1; transform: translateX(3%) skewX(8deg); filter: blur(0); }
+  80%  { transform: translateX(-1%) skewX(-3deg); }
+  100% { opacity: 1; transform: none; }
+}
+.js-anim.is-go .hero__plus,
+.js-anim.is-go .hero__cause,
+.js-anim.is-go .hero__tagline,
+.js-anim.is-go .hero__date,
+.js-anim.is-go .hero__where,
+.js-anim.is-go .countdown__label,
+.js-anim.is-go .hero__support,
+.js-anim.is-go .hero__ctas .btn {
+  animation: drive-in 0.7s cubic-bezier(0.2, 0.9, 0.2, 1.1) both;
+}
+.js-anim.is-go .hero__plus     { animation-delay: 0.45s; }
+.js-anim.is-go .hero__cause    { animation-delay: 0.55s; animation-name: drive-in-right; }
+.js-anim.is-go .hero__tagline  { animation-delay: 0.7s; }
+.js-anim.is-go .hero__date     { animation-delay: 0.8s; }
+.js-anim.is-go .hero__where    { animation-delay: 0.9s; }
+.js-anim.is-go .countdown__label { animation-delay: 1s; }
+.js-anim.is-go .hero__support  { animation-delay: 1.5s; }
+.js-anim.is-go .hero__ctas .btn:nth-child(1) { animation-delay: 1.6s; }
+.js-anim.is-go .hero__ctas .btn:nth-child(2) { animation-delay: 1.7s; animation-name: drive-in-right; }
+
+@keyframes drive-in {
+  from { opacity: 0; transform: translateX(-80px) skewX(-15deg); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes drive-in-right {
+  from { opacity: 0; transform: translateX(80px) skewX(15deg); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* Cuenta regresiva: las celdas caen como en boxes y los números giran */
+.js-anim.is-go .countdown__cell { animation: cell-in 0.55s cubic-bezier(0.2, 0.9, 0.2, 1.3) both; }
+.js-anim.is-go .countdown__cell:nth-child(1) { animation-delay: 1.05s; }
+.js-anim.is-go .countdown__cell:nth-child(2) { animation-delay: 1.15s; }
+.js-anim.is-go .countdown__cell:nth-child(3) { animation-delay: 1.25s; }
+.js-anim.is-go .countdown__cell:nth-child(4) { animation-delay: 1.35s; }
+@keyframes cell-in {
+  from { opacity: 0; transform: translateY(-40px) skewX(-8deg); }
+  to   { opacity: 1; transform: skewX(-8deg); }
+}
+.countdown__num.tick { animation: odometer 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes odometer {
+  from { transform: skewX(8deg) translateY(-45%); opacity: 0; filter: blur(3px); }
+  to   { transform: skewX(8deg); opacity: 1; filter: none; }
+}
+/* ---------- Botones: brillo cromado ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -60%;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+.btn--ghost::after { background: linear-gradient(100deg, transparent, rgba(218, 13, 13, 0.35), transparent); }
+.btn:hover::after { left: 130%; }
+.js-anim .hero__ctas .btn:first-child::after,
+.js-anim .tickets .btn::after,
+.js-anim .nav .btn::after { animation: shine 4s ease-in-out 3s infinite; }
+@keyframes shine {
+  0%, 70% { left: -60%; }
+  100%    { left: 130%; }
+}
+.js-anim .tickets .btn { animation: engine-glow 2.2s ease-in-out infinite; }
+@keyframes engine-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(218, 13, 13, 0.6); }
+  50%      { box-shadow: 0 0 0 12px rgba(218, 13, 13, 0); }
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateX(-70px) skewX(-14deg);
+  filter: blur(4px);
+}
+.js-anim [data-reveal="right"] { transform: translateX(70px) skewX(14deg); }
+.js-anim [data-reveal="up"]    { transform: translateY(50px); filter: none; }
+.js-anim [data-reveal="pop"]   { transform: scale(0.6) rotate(-6deg); filter: none; }
+.js-anim [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.6s ease var(--d, 0ms),
+    transform 0.75s cubic-bezier(0.2, 0.9, 0.2, 1.12) var(--d, 0ms),
+    filter 0.6s ease var(--d, 0ms);
+}
+
+/* Títulos: franja de velocidad que se dibuja debajo */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 7px;
+  margin-top: 0.6rem;
+  background:
+    linear-gradient(90deg, var(--red) 0 55%, transparent 55% 62%, var(--sky) 62% 80%, transparent 80% 86%, var(--blue) 86%);
+  transform: skewX(-25deg);
+  transform-origin: left;
+}
+.js-anim .section-title[data-reveal]::after {
+  transform: skewX(-25deg) scaleX(0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d, 0ms) + 0.35s);
+}
+.js-anim .section-title.is-in::after { transform: skewX(-25deg) scaleX(1); }
+
+/* ---------- Programa ---------- */
+.day { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.day:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
+.day__item { position: relative; }
+.day__item::before {
+  /* marca de neumático que pasa al hover */
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  right: -1.4rem;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent, rgba(218, 13, 13, 0.08) 40%, rgba(218, 13, 13, 0.08) 60%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+.day__item:hover::before { transform: scaleX(1); }
+.day__item > * { position: relative; z-index: 1; }
+.day__item:hover .day__icon { animation: rev 0.45s linear; }
+@keyframes rev {
+  0%, 100% { transform: skewX(-8deg); }
+  20% { transform: skewX(-8deg) translateX(-3px) rotate(-4deg); }
+  40% { transform: skewX(-8deg) translateX(3px) rotate(4deg); }
+  60% { transform: skewX(-8deg) translateX(-2px); }
+  80% { transform: skewX(-8deg) translateX(2px); }
+}
+
+/* Destacado */
+.feature__media { overflow: hidden; }
+.feature__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-60deg, transparent 0 40px, rgba(255, 255, 255, 0.05) 40px 44px);
+  animation: stripes 6s linear infinite;
+}
+@keyframes stripes { to { background-position: 200px 0; } }
+.feature:hover .feature__media img { transform: scale(1.05); }
+.feature__media img { transition: transform 0.6s ease; }
+
+/* ---------- Mapa ---------- */
+.zone.is-active b { position: relative; }
+.zone.is-active b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  animation: ping 1.2s ease-out infinite;
+}
+@keyframes ping {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+.legend button b { transition: transform 0.2s; }
+.legend button:hover b { transform: scale(1.15) rotate(-8deg); }
+
+/* ---------- Bandas de bandera a cuadros en movimiento ---------- */
+.js-anim .news::before { animation: track 0.9s linear infinite; }
+.js-anim .news::after  { animation: track 0.9s linear infinite reverse; }
+@keyframes track { to { background-position: 32px 0; } }
+.js-anim .site-footer .checker { animation: track-lg 1.6s linear infinite; }
+@keyframes track-lg { to { background-position: 48px 0; } }
+
+/* ---------- Sponsors ---------- */
+.sponsor { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.sponsor:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 5px 5px 0 var(--red); }
+
+/* ---------- Seguridad: sin animaciones si el usuario lo pidió ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .road__car, .speedlines, .start-lights { display: none; }
+}
