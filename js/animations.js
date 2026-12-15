@@ -65,8 +65,81 @@
     hero.insertBefore(lines, hero.firstChild);
   }
 
+  /* ---------- El auto del personaje trae el logo del festival ---------- */
+  const heroLogo = hero && hero.querySelector(".hero__logo");
+  let carImg;
+  if (heroLogo) {
+    root.classList.add("car-intro");
+    carImg = new Image();
+    carImg.src = "assets/personaje/auto.webp";
+  }
+
+  function carIntro() {
+    const ready = carImg && carImg.complete && carImg.naturalWidth;
+    if (!ready) {
+      // si la imagen todavía no cargó, entra el logo con la animación normal
+      root.classList.remove("car-intro");
+      return;
+    }
+    const hr = hero.getBoundingClientRect();
+    const lr = heroLogo.getBoundingClientRect();
+    const logoLeft = lr.left - hr.left;
+    const logoTop = lr.top - hr.top;
+    const carW = Math.min(lr.width * 0.95, hr.width * (hr.width < 700 ? 0.62 : 0.75));
+    const carH = carW * (447 / 900);
+
+    const car = document.createElement("div");
+    car.className = "hero-car";
+    car.setAttribute("aria-hidden", "true");
+    car.style.width = carW + "px";
+    car.style.top = logoTop + lr.height - carH * 0.92 + "px";
+    const img = carImg.cloneNode();
+    img.alt = "";
+    car.appendChild(img);
+    hero.appendChild(car);
+
+    // el logo va enganchado detrás del auto, saliendo del humo
+    const attach = logoLeft + lr.width - carW * 0.2; // donde quedaría el auto con el logo en su lugar
+    const stop = Math.min(attach, hr.width - carW * 0.98); // en pantallas angostas frena antes, a la vista
+    const shift = stop - attach; // lo que el logo sigue deslizando solo al soltarse
+    const start = -carW - 20;
+    const delta = start - attach;
+    const exit = hr.width + 40;
+    const tow = "cubic-bezier(0.22, 0.6, 0.3, 1)";
+    const dur = 2700;
+
+    heroLogo.style.opacity = "1";
+    heroLogo.animate(
+      [
+        { transform: `translateX(${delta}px) skewX(-12deg)`, offset: 0, easing: tow },
+        { transform: `translateX(${shift}px) skewX(-12deg)`, offset: 0.42 },
+        { transform: "translateX(10px) skewX(6deg)", offset: 0.5 },
+        { transform: "translateX(-3px) skewX(-2deg)", offset: 0.57 },
+        { transform: "none", offset: 0.63 },
+        { transform: "none", offset: 1 },
+      ],
+      { duration: dur, fill: "both" }
+    );
+    const anim = car.animate(
+      [
+        { transform: `translateX(${start}px)`, offset: 0, easing: tow },
+        { transform: `translateX(${stop + 10}px) rotate(-2deg)`, offset: 0.42 },
+        { transform: `translateX(${stop}px) rotate(1.5deg)`, offset: 0.5 },
+        { transform: `translateX(${stop}px) rotate(0deg)`, offset: 0.62, easing: "cubic-bezier(0.55, 0, 0.9, 0.45)" },
+        { transform: `translateX(${exit}px) rotate(-3deg)`, offset: 1 },
+      ],
+      { duration: dur, fill: "both" }
+    );
+    // acelerón al arrancar
+    setTimeout(() => car.classList.add("is-leaving"), dur * 0.62);
+    anim.onfinish = () => car.remove();
+  }
+
   /* ---------- Semáforo de largada (inicio, una vez por visita) ---------- */
-  function go() { root.classList.add("is-go"); }
+  function go() {
+    root.classList.add("is-go");
+    if (heroLogo) carIntro();
+  }
 
   let seen = false;
   try { seen = sessionStorage.getItem("fbs-lights") === "1"; } catch (e) {}

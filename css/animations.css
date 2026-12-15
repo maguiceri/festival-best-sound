@@ -352,3 +352,32 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .road__car, .speedlines, .start-lights { display: none; }
 }
+
+/* ---------- Auto del personaje que trae el logo ---------- */
+.hero-car {
+  position: absolute;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-car img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6));
+  animation: car-rumble 0.12s linear infinite;
+}
+@keyframes car-rumble {
+  50% { transform: translateY(-1.5px); }
+}
+.hero-car.is-leaving img { animation: car-launch 0.5s ease-out both; }
+@keyframes car-launch {
+  /* se levanta la trompa al acelerar */
+  30%  { transform: rotate(-4deg) translateY(-4px); }
+  100% { transform: rotate(-2deg); }
+}
+/* con el auto, el logo no usa su entrada propia */
+.js-anim.car-intro.is-go .hero__logo { animation: none; }
+/* el personaje "se baja" y entra caminando después de que el auto se va */
+.js-anim.car-intro.is-go .pj-hero { animation-delay: 2.9s; }
+.js-anim.car-intro.is-go .pj-hero img { animation-delay: 2.9s, 4.5s; }
