@@ -378,6 +378,3 @@ main { overflow-x: clip; }
 }
 /* con el auto, el logo no usa su entrada propia */
 .js-anim.car-intro.is-go .hero__logo { animation: none; }
-/* el personaje "se baja" y entra caminando después de que el auto se va */
-.js-anim.car-intro.is-go .pj-hero { animation-delay: 2.9s; }
-.js-anim.car-intro.is-go .pj-hero img { animation-delay: 2.9s, 4.5s; }
