@@ -1,0 +1,83 @@
+/* =========================================================
+   La página como pista de carreras
+   Capa .track detrás del contenido + auto .track-car que la recorre.
+   ========================================================= */
+
+body { position: relative; }
+main, .site-footer { position: relative; z-index: 1; }
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.track svg { display: block; }
+.track path { fill: none; stroke-linecap: butt; }
+
+/* cordón rojo y blanco */
+.track__curb     { stroke: #f2f2f2; stroke-width: calc(var(--road) + 16px); }
+.track__curb-red { stroke: var(--red); stroke-width: calc(var(--road) + 16px); stroke-dasharray: 22 22; }
+/* línea blanca fina a cada lado (se ahueca con el asfalto de .track__edge) */
+.track__asphalt  { stroke: #d6d6d6; stroke-width: calc(var(--road) - 6px); }
+.track__edge     { stroke: #262626; stroke-width: calc(var(--road) - 12px); }
+/* línea punteada central */
+.track__center   { stroke: rgba(255, 255, 255, 0.7); stroke-width: 3px; stroke-dasharray: 26 24; }
+
+/* estela del recorrido: el camino que ya hiciste */
+.track__trail {
+  stroke: var(--sky);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(75, 189, 246, 0.9));
+}
+
+/* ---------- El auto ---------- */
+.track-car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  aspect-ratio: 40 / 72;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
+}
+.track-car svg { display: block; width: 100%; height: 100%; }
+.track-car.is-driving { opacity: 1; transition-duration: 0.12s; }
+
+/* ---------- Las secciones dejan ver la pista ---------- */
+.hero, .section, .section--light { background: transparent; }
+.section--light { color: var(--light); }
+.section--light .eyebrow { color: var(--sky); }
+/* tarjetas del programa: sombra roja sobre fondo oscuro */
+.section--light .day { box-shadow: 6px 6px 0 var(--red); }
+.section--light .day:hover { box-shadow: 9px 9px 0 var(--sky); }
+/* el personaje del programa necesita despegarse del fondo oscuro */
+.pj-point img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 18px rgba(75, 189, 246, 0.25));
+}
+
+/* La pista queda atenuada para que se lea el contenido; estela y auto brillan */
+.track__road { opacity: 0.5; }
+
+/* Textos que quedan directamente sobre la pista */
+.hero__tagline,
+.hero__date,
+.hero__where,
+.countdown__label,
+.hero__support,
+.section-title,
+.section .eyebrow,
+.page-hero h1,
+.page-hero .eyebrow,
+.tickets h1,
+.tickets p {
+  text-shadow: 0 0 2px #000, 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 28px rgba(0, 0, 0, 0.8);
+}

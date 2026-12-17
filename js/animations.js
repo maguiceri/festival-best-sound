@@ -8,26 +8,6 @@
     return;
   }
 
-  /* ---------- Auto en la línea del header ---------- */
-  const header = document.querySelector(".site-header");
-  if (header) {
-    const road = document.createElement("div");
-    road.className = "road";
-    road.setAttribute("aria-hidden", "true");
-    road.innerHTML = `
-      <div class="road__trail"></div>
-      <svg class="road__car" viewBox="0 0 64 24">
-        <g class="exhaust" fill="#888"><circle cx="2" cy="17" r="2"/><circle cx="-3" cy="15" r="1.5"/></g>
-        <path d="M3 18 L5 12 L19 10 L27 5 L42 5 L50 10 L61 12 L62 18 Z" fill="#da0d0d"/>
-        <path d="M29 7 L40 7 L46 10 L24 10 Z" fill="#111"/>
-        <path d="M6 14 H60" stroke="#fff" stroke-width="1.5"/>
-        <path d="M55 12 L62 12 L62 15 Z" fill="#4bbdf6"/>
-        <g class="wheel"><circle cx="15" cy="18" r="5" fill="#000"/><circle cx="15" cy="18" r="2.2" fill="#bdbdbd"/><path d="M15 13.5 V22.5 M10.5 18 H19.5" stroke="#555" stroke-width="1"/></g>
-        <g class="wheel"><circle cx="50" cy="18" r="5" fill="#000"/><circle cx="50" cy="18" r="2.2" fill="#bdbdbd"/><path d="M50 13.5 V22.5 M45.5 18 H54.5" stroke="#555" stroke-width="1"/></g>
-      </svg>`;
-    header.appendChild(road);
-  }
-
   /* ---------- Scroll: progreso del auto + neumático que rueda ---------- */
   let ticking = false;
   let stopTimer;
