@@ -52,11 +52,6 @@
 .section--light .day { box-shadow: 6px 6px 0 var(--red); }
 .section--light .day:hover { box-shadow: 9px 9px 0 var(--sky); }
 
-/* Los personajes se despegan del fondo oscuro */
-.pj-point img {
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 18px rgba(75, 189, 246, 0.25));
-}
-
 /* El contenido nunca queda sobre los cordones */
 .wrap { width: min(100% - 2 * (var(--curb, 8px) + 1.25rem), var(--wrap)); }
 
