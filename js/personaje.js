@@ -1,40 +1,24 @@
-/* Personajes que se asoman desde el costado de la pantalla.
-   Cada uno aparece solo mientras su sección ocupa la parte central
-   de la pantalla, y se va cuando la dejás atrás (para arriba o abajo).
-   El que señala se esconde mientras se ve el banderín de la mesa
-   redonda, porque ahí el mismo personaje lo está sosteniendo. */
+/* Personajes que aparecen desde el costado de la pantalla solo mientras
+   pasás por su parte, y se van cuando la dejás atrás. */
 (function () {
-  const pairs = [
-    [".pj-point", "#programa", ".banner"],
-    [".pj-map", "#mapa", null],
-  ];
-  pairs.forEach(([pjSel, secSel, avoidSel]) => {
-    const pj = document.querySelector(pjSel);
-    const sec = document.querySelector(secSel);
-    if (!pj || !sec) return;
-    const avoid = avoidSel && document.querySelector(avoidSel);
-    let inSection = false;
-    let avoiding = false;
-    const sync = () => pj.classList.toggle("is-on", inSection && !avoiding);
-    // la sección cuenta como "a la vista" cuando cruza la franja central de la pantalla
+  // Personaje con mapa: aparece mientras la sección Mapa cruza la franja central de la pantalla
+  const pj = document.querySelector(".pj-map");
+  const sec = document.querySelector("#mapa");
+  if (pj && sec) {
     new IntersectionObserver(
-      ([e]) => { inSection = e.isIntersecting; sync(); },
+      ([e]) => pj.classList.toggle("is-on", e.isIntersecting),
       { rootMargin: "-35% 0px -35% 0px", threshold: 0 }
     ).observe(sec);
-    if (avoid) {
-      new IntersectionObserver(
-        ([e]) => { avoiding = e.isIntersecting; sync(); },
-        { threshold: 0.15 }
-      ).observe(avoid);
-    }
-  });
+  }
 
-  // Personaje del banderín: entra desde el costado cuando el banderín está a la vista
-  const banner = document.querySelector(".banner");
+  // Banderín: todo sale desde el costado cuando pasás por él.
+  // Se observa el carril (que no se mueve), no el banderín desplazado.
+  const lane = document.querySelector(".banner-lane");
+  const banner = lane && lane.querySelector(".banner");
   if (banner) {
     new IntersectionObserver(
       ([e]) => banner.classList.toggle("is-on", e.isIntersecting),
       { threshold: 0.3 }
-    ).observe(banner);
+    ).observe(lane);
   }
 })();

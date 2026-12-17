@@ -254,7 +254,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- Semáforo de largada (inicio, una vez por visita) ---------- */
+  /* ---------- Arranque del inicio ---------- */
   function go() {
     root.classList.add("is-go");
     if (!heroLogo) return;
@@ -267,43 +267,7 @@
     setTimeout(() => { if (!started) { started = true; root.classList.remove("car-intro"); } }, 1500);
   }
 
-  let seen = false;
-  try { seen = sessionStorage.getItem("fbs-lights") === "1"; } catch (e) {}
-
-  if (hero && !seen) {
-    try { sessionStorage.setItem("fbs-lights", "1"); } catch (e) {}
-    const ov = document.createElement("div");
-    ov.className = "start-lights";
-    ov.setAttribute("aria-hidden", "true");
-    ov.innerHTML =
-      '<div class="start-lights__rig">' +
-      '<div class="start-lights__col"><i></i><i></i></div>'.repeat(5) +
-      "</div><p>Preparados…</p><small>Tocá para saltar</small>";
-    document.body.appendChild(ov);
-    document.body.style.overflow = "hidden";
-
-    const cols = ov.querySelectorAll(".start-lights__col");
-    const timers = [];
-    let done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      timers.forEach(clearTimeout);
-      cols.forEach((c) => c.classList.remove("on"));
-      ov.classList.add("is-go");
-      ov.querySelector("p").textContent = "¡Largamos!";
-      go();
-      setTimeout(() => ov.classList.add("is-out"), 250);
-      setTimeout(() => { ov.remove(); document.body.style.overflow = ""; }, 850);
-    }
-    // corto (~1,4 s) para no demorar el contenido
-    cols.forEach((c, i) => timers.push(setTimeout(() => c.classList.add("on"), 150 + i * 200)));
-    timers.push(setTimeout(finish, 150 + 5 * 200 + 300));
-    ov.addEventListener("click", finish);
-    addEventListener("keydown", finish, { once: true });
-  } else {
-    requestAnimationFrame(go);
-  }
+  requestAnimationFrame(go);
 
   /* ---------- Aparición al hacer scroll ---------- */
   const groups = [
@@ -315,7 +279,6 @@
     [".legend li", "right", 50],
     [".news .wrap > *", "up", 100],
     [".flag--sponsor", "pop", 140],
-    [".banner", "up", 0],
     [".page-hero h1", "left", 0],
     [".loading-card", "up", 0],
     [".skeleton", "up", 90],

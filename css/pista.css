@@ -282,42 +282,13 @@
   background: transparent;
 }
 
-/* ---------- Banderas vistas desde arriba ----------
-   El mástil se ve como un punto (remate + sombra corta en el asfalto)
-   y la tela sale para el costado, flameando: las ondas de los bordes y
-   los pliegues corren hacia el extremo libre. */
+/* ---------- Banderas flameando (sponsors) ----------
+   Las ondas de los bordes y los pliegues corren hacia el extremo libre. */
 .flag {
   --wave: 260px; /* largo de cada onda */
   position: relative;
-  padding-left: 18px; /* lugar del remate del mástil */
   /* la sombra va en el contenedor: la máscara de la tela la recortaría */
   filter: drop-shadow(12px 20px 14px rgba(0, 0, 0, 0.6));
-}
-.flag__pole {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #c9c9c9 40%, #6a6a6a 75%, #3a3a3a);
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
-}
-.flag__pole::after {
-  /* sombra corta del mástil sobre el asfalto */
-  content: "";
-  position: absolute;
-  left: 60%;
-  top: 70%;
-  z-index: -1;
-  width: 46px;
-  height: 10px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent);
-  transform: rotate(35deg);
-  transform-origin: 0 50%;
 }
 .flag__cloth {
   position: relative;
@@ -377,27 +348,27 @@
   .gantry__icon svg { width: 22px; height: 22px; }
   .gantry__logo { width: 84px; height: 48px; }
   .flag { --wave: 180px; }
-  .flag__pole { width: 24px; height: 24px; }
   .flag--sponsor { width: 100%; }
   .flag--sponsor .sponsor.flag__cloth { width: 100%; height: 170px; }
 }
 
 /* ---------- Destacado: banderín que sostiene el personaje ----------
-   El personaje sale desde el borde izquierdo de la pantalla (con parte
-   del cuerpo afuera) y agarra el palo desde abajo; el palo sube hasta
-   el banderín, que flamea hacia la derecha. */
+   Todo (personaje, palo y tela) sale desde el costado izquierdo de la
+   pantalla cuando pasás por la sección. El personaje está inclinado
+   hacia la derecha, saliendo del borde, y agarra el palo desde abajo. */
+.banner-lane { margin-top: clamp(4.5rem, 10vw, 7rem); }
 .banner {
   --ch: clamp(300px, 30vw, 390px);      /* alto del personaje */
   --cw: calc(var(--ch) * 566 / 640);    /* ancho del personaje */
-  --hand: 0.84;                         /* dónde está la mano (proporción del ancho) */
-  /* borde izquierdo del personaje: pegado al borde de la pantalla, con un 20% afuera */
-  --hx: calc(50% - 50vw - var(--cw) * 0.2);
-  --px: calc(var(--hx) + var(--cw) * var(--hand)); /* posición del palo */
+  --hand: 0.84;                         /* mano: proporción del ancho... */
+  --hand-y: 0.5;                        /* ...y del alto de la imagen */
+  --rot: 45deg;                         /* inclinación del cuerpo hacia la derecha */
+  --hxv: calc(var(--cw) * 0.34);        /* distancia de la mano al borde de la pantalla */
+  --drop: 70px;                         /* la mano queda debajo del banderín */
+  --px: calc(50% - 50vw + var(--hxv));  /* posición del palo */
   --wave: 280px;
   position: relative;
-  margin-top: clamp(4.5rem, 10vw, 7rem);
-  /* lugar debajo del banderín para la mano y el cuerpo */
-  padding-bottom: calc(var(--ch) * 0.5 + 40px);
+  padding-bottom: calc(var(--drop) + var(--cw) * 0.6);
   filter: drop-shadow(12px 20px 14px rgba(0, 0, 0, 0.55));
 }
 .banner__cloth {
@@ -432,11 +403,15 @@
 .banner__holder {
   position: absolute;
   z-index: 3;
-  left: var(--hx);
-  bottom: 0;
+  /* la mano queda justo en el palo, --drop por debajo del banderín */
+  left: calc(var(--px) - var(--cw) * var(--hand));
+  top: calc(100% - var(--cw) * 0.6 - var(--ch) * var(--hand-y));
   width: var(--cw);
   height: var(--ch);
   pointer-events: none;
+  /* se inclina girando sobre la mano, así no se suelta del palo */
+  transform-origin: calc(var(--cw) * var(--hand)) calc(var(--ch) * var(--hand-y));
+  transform: rotate(var(--rot));
 }
 .banner__holder img {
   display: block;
@@ -445,19 +420,23 @@
   object-fit: contain;
   transform: scaleX(-1); /* mira hacia el banderín, con la mano del lado del palo */
 }
-/* Entra desde el costado de la pantalla cuando aparece el banderín */
-.js-anim .banner__holder {
-  transform: translateX(-110%);
-  transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
+/* la cabeza va por delante del palo */
+.banner__holder--head { z-index: 5; }
+.banner__holder--head img { clip-path: ellipse(23% 27% at 43% 25%); }
+
+/* Todo sale desde el costado cuando pasás por el banderín y se va al dejarlo */
+.js-anim .banner {
+  transform: translateX(-120vw);
+  transition: transform 0.9s cubic-bezier(0.3, 1.15, 0.5, 1);
 }
-.js-anim .banner.is-on .banner__holder { transform: none; }
+.js-anim .banner.is-on { transform: none; }
 
 .banner__pole {
   /* palo: desde arriba del banderín hasta apenas pasando la mano */
   position: absolute;
   z-index: 4; /* adelante de la mano: así parece que lo agarra */
   top: -16px;
-  bottom: calc(var(--ch) * 0.5 - 28px);
+  bottom: calc(var(--cw) * 0.6 - 28px);
   left: calc(var(--px) - 7px);
   width: 14px;
   border-radius: 7px;
@@ -480,10 +459,7 @@
   .banner {
     --ch: 230px;
     --wave: 190px;
-    /* en celular la tela ocupa todo el ancho: el palo va en su borde y
-       del personaje se asoman la mano y la cara desde el costado */
-    --px: 44px;
-    --hx: calc(var(--px) - var(--cw) * var(--hand));
+    --drop: 50px;
   }
   .banner .feature__media { min-height: 220px; }
 }

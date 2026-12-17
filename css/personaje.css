@@ -1,7 +1,7 @@
 /* =========================================================
    Personajes que se asoman desde el costado de la pantalla
-   - .pj-point: señalando (sección Programa)
-   - .pj-map:   con el mapa (sección Mapa del evento)
+   - .pj-map: con el mapa (sección Mapa del evento)
+   (el que señala ahora sostiene el banderín de la mesa redonda)
    Aparecen solo mientras pasás por su sección (js/personaje.js)
    y se asoman desde el borde derecho, con parte del cuerpo afuera.
    ========================================================= */
@@ -20,7 +20,6 @@
   transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 .pj-side.is-on { transform: translateX(var(--peek)) rotate(0deg); }
-.pj-point { aspect-ratio: 566 / 640; }
 .pj-map   { aspect-ratio: 535 / 600; --peek: 32%; }
 
 .pj-side img {
@@ -33,14 +32,7 @@
 }
 
 /* Gesto mientras está a la vista */
-.js-anim .pj-point.is-on img { animation: pj-present 3.4s ease-in-out 0.8s infinite; }
 .js-anim .pj-map.is-on img   { animation: pj-read 4s ease-in-out 0.8s infinite; }
-@keyframes pj-present {
-  /* ofrece la mano hacia el contenido */
-  0%, 100% { transform: none; }
-  40%      { transform: rotate(-4deg) translateX(-4px); }
-  55%      { transform: rotate(-2deg); }
-}
 @keyframes pj-read {
   /* baja la vista al mapa y lo vuelve a levantar */
   0%, 100% { transform: none; }

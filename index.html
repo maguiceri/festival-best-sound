@@ -132,7 +132,9 @@
           </article>
         </div>
 
-        <!-- Destacado: banderín que sostiene el personaje -->
+        <!-- Destacado: banderín que sostiene el personaje.
+             Todo (personaje, palo y tela) sale desde el costado al pasar. -->
+        <div class="banner-lane">
         <div class="banner">
           <article class="feature banner__cloth">
             <div class="feature__media">
@@ -150,6 +152,11 @@
           <div class="banner__holder" aria-hidden="true">
             <img src="assets/personaje/personaje-senalando.webp" alt="" width="566" height="640" loading="lazy">
           </div>
+          <!-- copia de la cabeza por delante del palo: el palo pasa delante de la mano y detrás de la cabeza -->
+          <div class="banner__holder banner__holder--head" aria-hidden="true">
+            <img src="assets/personaje/personaje-senalando.webp" alt="" width="566" height="640" loading="lazy">
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -213,20 +220,15 @@
         <h2 id="sponsors-title" class="display section-title">Sponsors</h2>
         <div class="sponsors">
           <div class="flag flag--sponsor">
-            <span class="flag__pole" aria-hidden="true"></span>
             <div class="sponsor flag__cloth"><img src="assets/partners/cmu.png" alt="Centro Motociclista del Uruguay" width="307" height="300" loading="lazy"></div>
           </div>
           <div class="flag flag--sponsor">
-            <span class="flag__pole" aria-hidden="true"></span>
             <div class="sponsor flag__cloth"><img src="assets/partners/fum.png" alt="FUM — Federación Uruguaya de Motociclismo" width="287" height="221" loading="lazy"></div>
           </div>
         </div>
       </div>
     </section>
-    <!-- Personajes que se asoman desde el costado mientras pasás por Programa y Mapa -->
-    <div class="pj-side pj-point" aria-hidden="true">
-      <img src="assets/personaje/personaje-senalando.webp" alt="" width="566" height="640" loading="lazy">
-    </div>
+    <!-- Personaje que se asoma desde el costado mientras pasás por el Mapa -->
     <div class="pj-side pj-map" aria-hidden="true">
       <img src="assets/personaje/personaje-mapa.webp" alt="" width="535" height="600" loading="lazy">
     </div>

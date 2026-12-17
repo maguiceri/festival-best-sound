@@ -7,66 +7,6 @@
 /* Evita scroll lateral mientras los elementos esperan para entrar */
 main { overflow-x: clip; }
 
-/* ---------- Semáforo de largada (solo inicio, 1 vez por visita) ---------- */
-.start-lights {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 1.5rem;
-  background: #000;
-  cursor: pointer;
-  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.3, 1);
-  clip-path: inset(0 0 0 0);
-}
-.start-lights.is-out { clip-path: inset(0 0 100% 0); }
-.start-lights__rig {
-  display: flex;
-  gap: clamp(0.5rem, 2vw, 1rem);
-  padding: clamp(0.75rem, 2vw, 1.1rem);
-  background: #111;
-  border: 3px solid #2a2a2a;
-  border-radius: 12px;
-}
-.start-lights__col {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: #050505;
-  border-radius: 999px;
-}
-.start-lights__col i {
-  display: block;
-  width: clamp(34px, 9vw, 60px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #2a0606;
-  transition: background-color 0.08s, box-shadow 0.08s;
-}
-.start-lights__col.on i {
-  background: radial-gradient(circle at 35% 35%, #ff6b6b, var(--red) 60%);
-  box-shadow: 0 0 24px 6px rgba(218, 13, 13, 0.75);
-}
-.start-lights p {
-  margin: 0;
-  font-weight: 800;
-  font-style: italic;
-  font-variation-settings: "wdth" 130;
-  font-size: clamp(1.2rem, 4vw, 2rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.start-lights small {
-  color: #666;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.start-lights.is-go p { color: var(--sky); transform: scale(1.15); transition: transform 0.2s; }
-
 /* ---------- Header: entra + auto que avanza con el scroll ---------- */
 .js-anim .site-header { animation: header-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 @keyframes header-in { from { transform: translateY(-100%); } }
@@ -293,13 +233,6 @@ main { overflow-x: clip; }
 @keyframes track { to { background-position: 32px 0; } }
 .js-anim .site-footer .checker { animation: track-lg 1.6s linear infinite; }
 @keyframes track-lg { to { background-position: 48px 0; } }
-
-/* ---------- Sponsors ---------- */
-
-/* ---------- Seguridad: sin animaciones si el usuario lo pidió ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .start-lights { display: none; }
-}
 
 /* ---------- Auto del personaje que trae el logo ---------- */
 .hero-car {
