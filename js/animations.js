@@ -315,7 +315,7 @@
     [".legend li", "right", 50],
     [".news .wrap > *", "up", 100],
     [".flag--sponsor", "pop", 140],
-    [".flag--feature", "up", 0],
+    [".banner", "up", 0],
     [".page-hero h1", "left", 0],
     [".loading-card", "up", 0],
     [".skeleton", "up", 90],
@@ -371,6 +371,9 @@
   // Vista desde arriba: el cartel viene acostado, se para mirando hacia
   // nosotros cuando pasa por el medio de la pantalla y se vuelve a
   // inclinar al irse. En la franja central queda derecho para leerlo.
+  // La pantalla cuelga de la viga del pórtico. Vista desde arriba, fuera
+  // del centro queda colgando (se ve de canto); al pasar, la parte de abajo
+  // se levanta hacia nosotros hasta quedar de frente, y al irse vuelve a caer.
   const tilts = [...document.querySelectorAll("[data-tilt]")];
   if (tilts.length) {
     let pending = false;
@@ -378,14 +381,14 @@
       pending = false;
       const half = innerHeight / 2;
       tilts.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        // distancia del cartel al centro de la pantalla (0 = pasando por arriba nuestro)
+        // se mide el pórtico (que no se mueve), no la pantalla inclinada
+        const r = el.parentElement.getBoundingClientRect();
         let d = 0;
         if (r.top > half) d = (r.top - half) / half;            // todavía viene
-        else if (r.bottom < half) d = (r.bottom - half) / half; // ya pasó
-        d = Math.max(-1, Math.min(1, d));
-        const k = Math.max(0, Math.abs(d) - 0.12) / 0.88;
-        el.style.setProperty("--rx", (Math.sign(d) * k * 62).toFixed(2));
+        else if (r.bottom < half) d = (half - r.bottom) / half; // ya pasó
+        d = Math.min(1, d);
+        const k = Math.max(0, d - 0.1) / 0.9;
+        el.style.setProperty("--rx", (-k * 78).toFixed(2));
       });
     };
     const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
