@@ -459,7 +459,10 @@
   .banner {
     --ch: 230px;
     --wave: 190px;
-    --drop: 50px;
+    --drop: 125px; /* la cabeza queda debajo de la tela, sin tapar el botón */
   }
   .banner .feature__media { min-height: 220px; }
+  /* que "Escenario" entre entero en celulares angostos */
+  .banner .feature__body { padding: 2rem 1.25rem 2.25rem 1.6rem; }
+  .banner .feature__body h3 { font-size: clamp(1.55rem, 7.4vw, 2.1rem); }
 }

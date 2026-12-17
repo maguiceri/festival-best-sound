@@ -576,7 +576,7 @@ a { color: inherit; }
 
 /* ---------- Páginas internas ---------- */
 .page-hero { padding: clamp(3rem, 7vw, 5rem) 0 2rem; }
-.page-hero h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); color: #fff; }
+.page-hero h1 { font-size: clamp(2rem, 9vw, 4.5rem); color: #fff; }
 .page-hero h1 span { color: var(--red-hi); }
 
 /* Merch: estado "cargando" */
@@ -656,7 +656,7 @@ a { color: inherit; }
   text-align: center;
   padding: 4rem 0;
 }
-.tickets h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); color: #fff; }
+.tickets h1 { font-size: clamp(2rem, 9vw, 5.5rem); color: #fff; }
 .tickets p { margin: 1.25rem 0 2rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 300; }
 .tickets p strong { font-weight: 800; color: var(--sky); }
 .tickets .btn { font-size: 1.1rem; padding: 1rem 2.2rem; }
@@ -677,6 +677,8 @@ a { color: inherit; }
 
 /* ---------- Logos de apoyo ---------- */
 .site-header .brand img { height: 58px; width: auto; }
+/* zona táctil mínima de 44 px aunque el logo sea angosto */
+.site-header .brand { display: inline-flex; justify-content: center; align-items: center; min-width: 44px; min-height: 44px; }
 .hero__cause-logo { width: min(70vw, 260px); height: auto; }
 .hero__gov-logo { width: min(88vw, 460px); height: auto; }
 .sponsors { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
