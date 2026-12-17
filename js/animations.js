@@ -310,7 +310,6 @@
     // [selector, dirección, escalonado en ms]
     [".section-title", "left", 0],
     [".section .eyebrow, .page-hero .eyebrow", "left", 0],
-    [".feature", "up", 0],
     [".map", "up", 0],
     [".map .zone", "pop", 60],
     [".legend li", "right", 50],
@@ -368,18 +367,24 @@
   });
 
   /* ---------- Programa: señalética de circuito ---------- */
-  // Carteles de borde de pista: giran desde el costado y quedan de frente
-  // cuando su parte de arriba llega a ~55% de la pantalla.
-  const boards = [...document.querySelectorAll(".board")];
-  if (boards.length) {
+  // Vista desde arriba: el cartel viene acostado, se para mirando hacia
+  // nosotros cuando pasa por el medio de la pantalla y se vuelve a
+  // inclinar al irse. En la franja central queda derecho para leerlo.
+  const tilts = [...document.querySelectorAll("[data-tilt]")];
+  if (tilts.length) {
     let pending = false;
     const update = () => {
       pending = false;
-      const vh = innerHeight;
-      boards.forEach((b) => {
-        const top = b.getBoundingClientRect().top;
-        const t = Math.min(1, Math.max(0, (vh - top) / (vh * 0.45)));
-        b.style.setProperty("--t", t.toFixed(3));
+      const half = innerHeight / 2;
+      tilts.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        // distancia del cartel al centro de la pantalla (0 = pasando por arriba nuestro)
+        let d = 0;
+        if (r.top > half) d = (r.top - half) / half;            // todavía viene
+        else if (r.bottom < half) d = (r.bottom - half) / half; // ya pasó
+        d = Math.max(-1, Math.min(1, d));
+        const k = Math.max(0, Math.abs(d) - 0.12) / 0.88;
+        el.style.setProperty("--rx", (Math.sign(d) * k * 62).toFixed(2));
       });
     };
     const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
