@@ -24,3 +24,30 @@
     day.addEventListener("focusout", () => delete pj.dataset.lean);
   });
 })();
+
+/* Personaje con mapa: entra desde el costado y "mira" el mapa al elegir una zona */
+(function () {
+  const pj = document.querySelector(".pj-map");
+  if (!pj) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      pj.classList.add("is-in");
+      io.disconnect();
+    },
+    { threshold: 0.3 }
+  );
+  io.observe(document.querySelector(".map-layout") || pj);
+
+  let t;
+  document.querySelectorAll("[data-zone-btn]").forEach((btn) => {
+    const look = () => {
+      pj.classList.add("is-looking");
+      clearTimeout(t);
+      t = setTimeout(() => pj.classList.remove("is-looking"), 900);
+    };
+    btn.addEventListener("mouseenter", look);
+    btn.addEventListener("click", look);
+    btn.addEventListener("focus", look);
+  });
+})();

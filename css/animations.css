@@ -402,3 +402,7 @@ main { overflow-x: clip; }
   color: #fff;
   text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
 }
+
+/* El brillo de .btn usa position: relative; el botón del mapa va superpuesto en la esquina */
+.btn.map__more { position: absolute; }
+@media (max-width: 600px) { .btn.map__more { position: static; } }
