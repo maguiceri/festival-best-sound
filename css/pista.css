@@ -383,27 +383,27 @@
 }
 
 /* ---------- Destacado: banderín que sostiene el personaje ----------
-   El personaje agarra el palo; la tela sale del palo y flamea.
-   Computadora: personaje a la izquierda, mirando al banderín.
-   Celular: banderín a todo el ancho y el personaje abajo con el palo. */
+   El personaje sale desde el borde izquierdo de la pantalla (con parte
+   del cuerpo afuera) y agarra el palo desde abajo; el palo sube hasta
+   el banderín, que flamea hacia la derecha. */
 .banner {
   --ch: clamp(300px, 30vw, 390px);      /* alto del personaje */
   --cw: calc(var(--ch) * 566 / 640);    /* ancho del personaje */
-  --hand: 0.84;                         /* dónde queda la mano (proporción del ancho) */
+  --hand: 0.84;                         /* dónde está la mano (proporción del ancho) */
+  /* borde izquierdo del personaje: pegado al borde de la pantalla, con un 20% afuera */
+  --hx: calc(50% - 50vw - var(--cw) * 0.2);
+  --px: calc(var(--hx) + var(--cw) * var(--hand)); /* posición del palo */
   --wave: 280px;
   position: relative;
-  display: grid;
-  grid-template-columns: calc(var(--cw) * var(--hand)) 1fr;
-  align-items: end;
   margin-top: clamp(4.5rem, 10vw, 7rem);
+  /* lugar debajo del banderín para la mano y el cuerpo */
+  padding-bottom: calc(var(--ch) * 0.5 + 40px);
   filter: drop-shadow(12px 20px 14px rgba(0, 0, 0, 0.55));
 }
 .banner__cloth {
-  grid-column: 2;
-  grid-row: 1;
   position: relative;
   z-index: 1;
-  margin: 0;
+  margin: 0 0 0 var(--px);
   border-radius: 0;
   box-shadow: none;
   overflow: hidden;
@@ -411,7 +411,7 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
   transform-origin: 0 50%;
 }
-.banner .feature__media { min-height: clamp(300px, 34vw, 440px); }
+.banner .feature__media { min-height: clamp(280px, 30vw, 400px); }
 .banner .feature__body { padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
 .banner .feature__body h3 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 .banner .feature__body p { font-size: clamp(1rem, 1.5vw, 1.15rem); }
@@ -430,21 +430,14 @@
 .js-anim .banner__cloth::after { animation: flag-folds 1.9s linear infinite; }
 
 .banner__holder {
-  grid-column: 1;
-  grid-row: 1;
-  position: relative;
+  position: absolute;
   z-index: 3;
+  left: var(--hx);
+  bottom: 0;
   width: var(--cw);
   height: var(--ch);
   pointer-events: none;
 }
-/* El personaje entra desde el costado de la pantalla cuando aparece el banderín
-   y agarra el palo; se va si dejás el banderín atrás */
-.js-anim .banner__holder {
-  transform: translateX(calc(-1 * (var(--cw) + 18vw)));
-  transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
-}
-.js-anim .banner.is-on .banner__holder { transform: none; }
 .banner__holder img {
   display: block;
   width: 100%;
@@ -452,13 +445,20 @@
   object-fit: contain;
   transform: scaleX(-1); /* mira hacia el banderín, con la mano del lado del palo */
 }
+/* Entra desde el costado de la pantalla cuando aparece el banderín */
+.js-anim .banner__holder {
+  transform: translateX(-110%);
+  transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.js-anim .banner.is-on .banner__holder { transform: none; }
+
 .banner__pole {
-  /* palo: baja desde arriba del banderín hasta la mano del personaje */
+  /* palo: desde arriba del banderín hasta apenas pasando la mano */
   position: absolute;
-  z-index: 4; /* adelante de la mano del personaje: así parece que lo agarra */
+  z-index: 4; /* adelante de la mano: así parece que lo agarra */
   top: -16px;
-  bottom: calc(var(--ch) * 0.18);
-  left: calc(var(--cw) * var(--hand) - 7px);
+  bottom: calc(var(--ch) * 0.5 - 28px);
+  left: calc(var(--px) - 7px);
   width: 14px;
   border-radius: 7px;
   background: linear-gradient(90deg, #4d4d4d, #e2e2e2 40%, #8a8a8a 75%, #3c3c3c);
@@ -478,17 +478,12 @@
 
 @media (max-width: 760px) {
   .banner {
-    --ch: 220px;
-    --hand: 0.16;   /* sin espejar, la mano queda a la izquierda */
+    --ch: 230px;
     --wave: 190px;
-    display: block;
-    padding-left: 14px;
+    /* en celular la tela ocupa todo el ancho: el palo va en su borde y
+       del personaje se asoman la mano y la cara desde el costado */
+    --px: 44px;
+    --hx: calc(var(--px) - var(--cw) * var(--hand));
   }
   .banner .feature__media { min-height: 220px; }
-  .banner__holder {
-    margin-top: 8px;
-    margin-left: calc(14px + 7px - var(--cw) * var(--hand));
-  }
-  .banner__holder img { transform: none; }
-  .banner__pole { left: 14px; }
 }
