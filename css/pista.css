@@ -49,8 +49,6 @@
 .hero, .section, .section--light { background: transparent; }
 .section--light { color: var(--light); }
 .section--light .eyebrow { color: var(--sky); }
-.section--light .day { box-shadow: 6px 6px 0 var(--red); }
-.section--light .day:hover { box-shadow: 9px 9px 0 var(--sky); }
 
 /* El contenido nunca queda sobre los cordones */
 .wrap { width: min(100% - 2 * (var(--curb, 8px) + 1.25rem), var(--wrap)); }
@@ -132,4 +130,128 @@
 }
 
 /* Las tarjetas blancas mantienen texto oscuro (contraste) */
-.day, .sponsor { color: var(--black); }
+.sponsor { color: var(--black); }
+
+/* =========================================================
+   Programa: carteles al costado de la pista
+   Cada día es un cartel vial (panel con borde blanco y tornillos)
+   parado sobre dos postes metálicos que apoyan en el asfalto.
+   ========================================================= */
+.program { align-items: stretch; gap: clamp(1.5rem, 4vw, 3rem); }
+
+.day {
+  --sign: var(--blue);
+  --sign-dark: #082c87;
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  color: #fff;
+}
+.day--sun { --sign: var(--red); --sign-dark: #8f0808; }
+.day:hover { transform: none; box-shadow: none; }
+
+/* Panel del cartel */
+.day__panel {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.14), transparent 45%),
+    var(--sign);
+  border-radius: 12px;
+  /* borde blanco interior típico de los carteles viales + canto del cartel */
+  box-shadow:
+    inset 0 0 0 6px var(--sign),
+    inset 0 0 0 9px #fff,
+    0 6px 0 var(--sign-dark),
+    0 22px 30px rgba(0, 0, 0, 0.55);
+  padding: 0.6rem 0.4rem 0.4rem;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* Tornillos en las cuatro esquinas */
+.day__panel::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 4px 4px, #e9e9e9 0 2.5px, #8d8d8d 3.5px, transparent 4.5px) left top / 9px 9px no-repeat,
+    radial-gradient(circle at 4px 4px, #e9e9e9 0 2.5px, #8d8d8d 3.5px, transparent 4.5px) right top / 9px 9px no-repeat,
+    radial-gradient(circle at 4px 4px, #e9e9e9 0 2.5px, #8d8d8d 3.5px, transparent 4.5px) left bottom / 9px 9px no-repeat,
+    radial-gradient(circle at 4px 4px, #e9e9e9 0 2.5px, #8d8d8d 3.5px, transparent 4.5px) right bottom / 9px 9px no-repeat;
+}
+/* Al pasar el mouse el cartel se mueve como con el viento */
+.day:hover .day__panel { transform: rotate(-1.2deg); }
+
+.day__head {
+  background: none;
+  color: #fff;
+  padding: 1.2rem 1.6rem 0.9rem;
+  border-bottom: 3px solid #fff;
+  margin: 0 1.2rem;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+.day__head h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+.day__head h3 span { color: var(--black); -webkit-text-stroke: 0; }
+.day--sat .day__head h3 span { color: var(--sky); }
+/* "Día 1" como placa de salida sobre el borde superior */
+.day__tag {
+  align-self: center;
+  padding: 0.25rem 0.6rem;
+  background: #fff;
+  color: var(--sign);
+  border-radius: 4px;
+  font-weight: 800;
+  font-style: italic;
+  white-space: nowrap;
+}
+.day__head h3 { white-space: nowrap; }
+
+.day__list { padding: 0.4rem 1.6rem 1.2rem; }
+.day__item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  color: #fff;
+}
+.day__item::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 40%, rgba(255, 255, 255, 0.12) 60%, transparent);
+}
+/* Pictogramas blancos como en la señalética vial */
+.day__icon { background: #fff; color: var(--sign); }
+.day__brand.placeholder {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+}
+
+/* Postes: crecen hasta el piso común, así los dos carteles apoyan a la misma altura */
+.day__posts {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: clamp(56px, 9vw, 96px);
+  margin: 0 18%;
+  background:
+    linear-gradient(90deg, #5d5d5d, #d9d9d9 35%, #8a8a8a 70%, #4a4a4a) left / 14px 100% no-repeat,
+    linear-gradient(90deg, #5d5d5d, #d9d9d9 35%, #8a8a8a 70%, #4a4a4a) right / 14px 100% no-repeat;
+}
+/* Sombra en el asfalto */
+.day__posts::after {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -10px;
+  height: 20px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+@media (max-width: 480px) {
+  .day__head { margin: 0 0.9rem; align-items: center; }
+  .day__head h3 { font-size: 1.45rem; }
+  .day__list { padding: 0.3rem 1.2rem 1rem; }
+}
