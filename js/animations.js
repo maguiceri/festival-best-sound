@@ -29,21 +29,7 @@
   addEventListener("resize", onScroll);
   onScroll();
 
-  /* ---------- Líneas de velocidad en el hero ---------- */
   const hero = document.querySelector(".hero");
-  if (hero) {
-    const lines = document.createElement("div");
-    lines.className = "speedlines";
-    lines.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 16; i++) {
-      const s = document.createElement("span");
-      s.style.top = `${5 + Math.random() * 90}%`;
-      s.style.setProperty("--t", `${(0.9 + Math.random() * 1.6).toFixed(2)}s`);
-      s.style.setProperty("--dl", `${(-Math.random() * 3).toFixed(2)}s`);
-      lines.appendChild(s);
-    }
-    hero.insertBefore(lines, hero.firstChild);
-  }
 
   /* ---------- El auto del personaje trae el logo del festival ---------- */
   const heroLogo = hero && hero.querySelector(".hero__logo");

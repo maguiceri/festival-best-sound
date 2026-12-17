@@ -136,32 +136,5 @@
   transform-origin: 50% 100%;
 }
 
-/* 4. Sponsors montados sobre el guardarraíl */
-.sponsors {
-  position: relative;
-  padding-bottom: 30px;
-}
-.sponsors::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 50vw + var(--curb) + 8px);
-  right: calc(50% - 50vw + var(--curb) + 8px);
-  bottom: 0;
-  height: 30px;
-  border-radius: 3px;
-  background:
-    /* postes */
-    repeating-linear-gradient(90deg, transparent 0 116px, rgba(0, 0, 0, 0.55) 116px 124px),
-    /* chapa ondulada del guardarraíl */
-    linear-gradient(180deg, #e6e6e6 0, #9a9a9a 22%, #f2f2f2 38%, #8a8a8a 55%, #d8d8d8 72%, #6f6f6f 100%);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
-}
-.sponsor {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -12px; /* el cartel apoya sobre la baranda */
-  border: 3px solid #111;
-}
-
 /* Las tarjetas blancas mantienen texto oscuro (contraste) */
 .day, .sponsor { color: var(--black); }

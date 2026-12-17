@@ -112,26 +112,6 @@ main { overflow-x: clip; }
 .js-anim .tex-tire { background-position: 0 calc(var(--scroll, 0) * -0.35px); }
 
 /* ---------- Hero ---------- */
-.speedlines {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.speedlines span {
-  position: absolute;
-  left: 0;
-  width: 28%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: translateX(-120%);
-  animation: streak var(--t, 1.6s) linear var(--dl, 0s) infinite;
-}
-.speedlines span:nth-child(3n) { background: linear-gradient(90deg, transparent, rgba(218, 13, 13, 0.7), transparent); height: 3px; }
-.speedlines span:nth-child(4n) { background: linear-gradient(90deg, transparent, rgba(75, 189, 246, 0.5), transparent); }
-@keyframes streak { to { transform: translateX(480%); } }
-
 /* Banderas a cuadros flameando */
 .js-anim .hero__flag { animation: flutter 3.2s ease-in-out infinite; }
 .js-anim .hero__flag--br { animation-delay: -1.6s; }
@@ -350,7 +330,7 @@ main { overflow-x: clip; }
 
 /* ---------- Seguridad: sin animaciones si el usuario lo pidió ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .road__car, .speedlines, .start-lights { display: none; }
+  .start-lights { display: none; }
 }
 
 /* ---------- Auto del personaje que trae el logo ---------- */
