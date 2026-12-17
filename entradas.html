@@ -21,7 +21,8 @@
     setTimeout(function () { document.documentElement.classList.add("is-go"); }, 5000);
   </script>
 </head>
-<body class="tex-tire">
+<body class="pista">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="wrap">
@@ -36,14 +37,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="tickets">
       <div class="wrap">
         <p class="eyebrow">Festival Best Sound 2027</p>
         <h1 class="display">Entradas</h1>
         <p>Adquirí tus entradas en <strong>RedTickets</strong></p>
         <!-- Reemplazar href por el link directo al evento en RedTickets -->
-        <a class="btn" href="https://redtickets.uy" target="_blank" rel="noopener">Ir a RedTickets</a>
+        <a class="btn" href="https://redtickets.uy" target="_blank" rel="noopener">Ir a RedTickets<span class="sr-only"> (se abre en otra pestaña)</span></a>
         <p class="tickets__dates">Sábado 20 y Domingo 21 · En apoyo a Aldeas Infantiles</p>
       </div>
     </section>
@@ -70,7 +71,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/pista.js"></script>
   <script src="js/animations.js"></script>
 </body>
 </html>

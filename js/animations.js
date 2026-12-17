@@ -310,8 +310,9 @@
       setTimeout(() => ov.classList.add("is-out"), 250);
       setTimeout(() => { ov.remove(); document.body.style.overflow = ""; }, 850);
     }
-    cols.forEach((c, i) => timers.push(setTimeout(() => c.classList.add("on"), 250 + i * 300)));
-    timers.push(setTimeout(finish, 250 + 5 * 300 + 450));
+    // corto (~1,4 s) para no demorar el contenido
+    cols.forEach((c, i) => timers.push(setTimeout(() => c.classList.add("on"), 150 + i * 200)));
+    timers.push(setTimeout(finish, 150 + 5 * 200 + 300));
     ov.addEventListener("click", finish);
     addEventListener("keydown", finish, { once: true });
   } else {

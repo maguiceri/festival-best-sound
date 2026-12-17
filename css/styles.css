@@ -768,3 +768,40 @@ a { color: inherit; }
   background: #fafafa;
 }
 .day__item--brand { font-weight: 700; }
+
+/* =========================================================
+   Ajustes de UX/UI
+   ========================================================= */
+
+/* Saltar al contenido (teclado / lectores de pantalla) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: var(--light);
+  color: var(--black);
+  font-weight: 700;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+main:focus { outline: none; }
+
+/* Zonas táctiles de al menos 44 px */
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.btn--sm { min-height: 44px; }
+.legend button { min-height: 44px; }
+.icon-btn { width: 44px; height: 44px; }
+.footer__links a,
+.footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Textos chicos: mínimo legible */
+.countdown__unit,
+.day__tag,
+.hero__cause small,
+.hero__support small { font-size: 0.72rem; }
+
+/* Sponsors alineados con su título */
+.sponsors { justify-content: flex-start; }

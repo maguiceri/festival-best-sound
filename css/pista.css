@@ -1,83 +1,70 @@
 /* =========================================================
-   La página como pista de carreras
-   Capa .track detrás del contenido + auto .track-car que la recorre.
+   El fondo de toda la web es una pista de carreras.
+   - Asfalto en toda la superficie.
+   - Cordones rojos y blancos en los dos bordes + línea blanca de borde.
+   - Líneas de carril tenues que se mueven levemente al scrollear
+     (parallax) para dar sensación de avance sin distraer.
+   Todo es CSS sobre <body>: no tapa ni compite con el contenido.
    ========================================================= */
 
-body { position: relative; }
-main, .site-footer { position: relative; z-index: 1; }
+.pista {
+  --curb: clamp(8px, 1.3vw, 18px);   /* ancho del cordón */
+  --edge: calc(var(--curb) + 6px);   /* posición de la línea blanca */
+  --lane: rgba(255, 255, 255, 0.07); /* líneas de carril, muy tenues */
+  --lane-shift: calc(var(--scroll, 0) * -0.45px);
 
-.track {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
+  background-color: #161616;
+  background-image:
+    /* cordón izquierdo y derecho */
+    repeating-linear-gradient(180deg, var(--red) 0 32px, #f2f2f2 32px 64px),
+    repeating-linear-gradient(180deg, #f2f2f2 0 32px, var(--red) 32px 64px),
+    /* línea blanca de borde */
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    /* líneas de carril (dashes) */
+    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%),
+    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%),
+    /* grano de asfalto */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:
+    var(--curb) 64px,
+    var(--curb) 64px,
+    3px 100%,
+    3px 100%,
+    4px 110px,
+    4px 110px,
+    160px 160px;
+  background-position:
+    left top,
+    right top,
+    left var(--edge) top,
+    right var(--edge) top,
+    33.33% var(--lane-shift),
+    66.66% var(--lane-shift),
+    0 0;
+  background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, repeat-y, repeat-y, repeat;
 }
-.track svg { display: block; }
-.track path { fill: none; stroke-linecap: butt; }
 
-/* cordón rojo y blanco */
-.track__curb     { stroke: #f2f2f2; stroke-width: calc(var(--road) + 16px); }
-.track__curb-red { stroke: var(--red); stroke-width: calc(var(--road) + 16px); stroke-dasharray: 22 22; }
-/* línea blanca fina a cada lado (se ahueca con el asfalto de .track__edge) */
-.track__asphalt  { stroke: #d6d6d6; stroke-width: calc(var(--road) - 6px); }
-.track__edge     { stroke: #262626; stroke-width: calc(var(--road) - 12px); }
-/* línea punteada central */
-.track__center   { stroke: rgba(255, 255, 255, 0.7); stroke-width: 3px; stroke-dasharray: 26 24; }
-
-/* estela del recorrido: el camino que ya hiciste */
-.track__trail {
-  stroke: var(--sky);
-  stroke-width: 5px;
-  stroke-linecap: round;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 6px rgba(75, 189, 246, 0.9));
-}
-
-/* ---------- El auto ---------- */
-.track-car {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  aspect-ratio: 40 / 72;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  will-change: transform;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
-}
-.track-car svg { display: block; width: 100%; height: 100%; }
-.track-car.is-driving { opacity: 1; transition-duration: 0.12s; }
-
-/* ---------- Las secciones dejan ver la pista ---------- */
+/* Las secciones dejan ver la pista */
 .hero, .section, .section--light { background: transparent; }
 .section--light { color: var(--light); }
 .section--light .eyebrow { color: var(--sky); }
-/* tarjetas del programa: sombra roja sobre fondo oscuro */
 .section--light .day { box-shadow: 6px 6px 0 var(--red); }
 .section--light .day:hover { box-shadow: 9px 9px 0 var(--sky); }
-/* el personaje del programa necesita despegarse del fondo oscuro */
+
+/* Los personajes se despegan del fondo oscuro */
 .pj-point img {
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 18px rgba(75, 189, 246, 0.25));
 }
 
-/* La pista queda atenuada para que se lea el contenido; estela y auto brillan */
-.track__road { opacity: 0.5; }
+/* El contenido nunca queda sobre los cordones */
+.wrap { width: min(100% - 2 * (var(--curb, 8px) + 1.25rem), var(--wrap)); }
 
-/* Textos que quedan directamente sobre la pista */
+/* Textos directamente sobre el asfalto: un poco de sombra para asegurar contraste */
 .hero__tagline,
 .hero__date,
-.hero__where,
-.countdown__label,
-.hero__support,
 .section-title,
-.section .eyebrow,
 .page-hero h1,
-.page-hero .eyebrow,
-.tickets h1,
-.tickets p {
-  text-shadow: 0 0 2px #000, 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 28px rgba(0, 0, 0, 0.8);
+.tickets h1 {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
