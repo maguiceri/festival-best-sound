@@ -295,8 +295,6 @@ main { overflow-x: clip; }
 @keyframes track-lg { to { background-position: 48px 0; } }
 
 /* ---------- Sponsors ---------- */
-.sponsor { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.sponsor:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 5px 5px 0 var(--red); }
 
 /* ---------- Seguridad: sin animaciones si el usuario lo pidió ---------- */
 @media (prefers-reduced-motion: reduce) {

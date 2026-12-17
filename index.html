@@ -99,8 +99,8 @@
         </div>
 
         <div class="program">
-          <article class="gantry" data-tilt aria-label="Sábado 20">
-            <div class="gantry__panel">
+          <article class="gantry" aria-label="Sábado 20">
+            <div class="gantry__panel" data-tilt>
               <span class="gantry__lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               <h3 class="display">Sábado <span>20</span></h3>
               <span class="gantry__tag">Día 1</span>
@@ -116,8 +116,8 @@
             </div>
           </article>
 
-          <article class="gantry" data-tilt aria-label="Domingo 21">
-            <div class="gantry__panel">
+          <article class="gantry" aria-label="Domingo 21">
+            <div class="gantry__panel" data-tilt>
               <span class="gantry__lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               <h3 class="display">Domingo <span>21</span></h3>
               <span class="gantry__tag">Día 2</span>
@@ -132,8 +132,8 @@
           </article>
         </div>
 
-        <!-- Destacado: bandera flameando en su mástil -->
-        <div class="flag" data-tilt>
+        <!-- Destacado: bandera flameando, vista desde arriba (el mástil se ve como un punto) -->
+        <div class="flag flag--feature">
           <span class="flag__pole" aria-hidden="true"></span>
           <article class="feature flag__cloth">
             <div class="feature__media">
@@ -209,8 +209,14 @@
       <div class="wrap">
         <h2 id="sponsors-title" class="display section-title">Sponsors</h2>
         <div class="sponsors">
-          <div class="sponsor"><img src="assets/partners/cmu.png" alt="Centro Motociclista del Uruguay" width="307" height="300" loading="lazy"></div>
-          <div class="sponsor"><img src="assets/partners/fum.png" alt="FUM — Federación Uruguaya de Motociclismo" width="287" height="221" loading="lazy"></div>
+          <div class="flag flag--sponsor">
+            <span class="flag__pole" aria-hidden="true"></span>
+            <div class="sponsor flag__cloth"><img src="assets/partners/cmu.png" alt="Centro Motociclista del Uruguay" width="307" height="300" loading="lazy"></div>
+          </div>
+          <div class="flag flag--sponsor">
+            <span class="flag__pole" aria-hidden="true"></span>
+            <div class="sponsor flag__cloth"><img src="assets/partners/fum.png" alt="FUM — Federación Uruguaya de Motociclismo" width="287" height="221" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </section>
