@@ -11,55 +11,16 @@ main { overflow-x: clip; }
 .js-anim .site-header { animation: header-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 @keyframes header-in { from { transform: translateY(-100%); } }
 
-.road {
-  position: absolute;
-  left: 0; right: 0;
-  bottom: -3px;
-  height: 3px;
-  pointer-events: none;
-}
-.road__trail {
-  height: 100%;
-  width: calc(var(--p, 0) * 100%);
-  background: var(--sky);
-  box-shadow: 0 0 8px var(--sky);
-}
-.road__car {
-  position: absolute;
-  bottom: 1px;
-  left: 0;
-  width: 46px;
-  height: 18px;
-  transform: translateX(calc(var(--p, 0) * (100vw - 46px)));
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
-}
-.road__car .wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(calc(var(--p, 0) * 7200deg));
-}
-.road__car .exhaust {
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.is-scrolling .road__car .exhaust { opacity: 1; animation: puff 0.35s linear infinite; }
-@keyframes puff {
-  from { transform: translateX(0); opacity: 0.8; }
-  to   { transform: translateX(-8px); opacity: 0; }
-}
-
-/* ---------- Fondo de neumático que "rueda" con el scroll ---------- */
-.js-anim .tex-tire { background-position: 0 calc(var(--scroll, 0) * -0.35px); }
+/* ---------- Animaciones continuas pausadas fuera de pantalla ----------
+   js/animations.js marca con .is-off las partes que no se ven */
+.js-anim .is-off,
+.js-anim .is-off::before,
+.js-anim .is-off::after,
+.js-anim .is-off *,
+.js-anim .is-off *::before,
+.js-anim .is-off *::after { animation-play-state: paused !important; }
 
 /* ---------- Hero ---------- */
-/* Banderas a cuadros flameando */
-.js-anim .hero__flag { animation: flutter 3.2s ease-in-out infinite; }
-.js-anim .hero__flag--br { animation-delay: -1.6s; }
-@keyframes flutter {
-  0%, 100% { transform: rotate(-10deg) skewY(0deg); }
-  50%      { transform: rotate(-8deg) skewY(-3deg); }
-}
-
 /* Glow rojo que respira (luces de freno) */
 .js-anim .hero::before { animation: brake 4s ease-in-out infinite; }
 @keyframes brake { 50% { opacity: 0.7; } }
@@ -134,6 +95,7 @@ main { overflow-x: clip; }
 /* ---------- Botones: brillo cromado ---------- */
 .btn { position: relative; overflow: hidden; isolation: isolate; }
 .btn::after {
+  /* destello: se mueve con transform (sin recalcular el diseño en cada cuadro) */
   content: "";
   position: absolute;
   top: -10%;
@@ -142,17 +104,17 @@ main { overflow-x: clip; }
   width: 40%;
   z-index: -1;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.55s ease;
+  transform: translateX(0) skewX(-20deg);
+  transition: transform 0.55s ease;
 }
 .btn--ghost::after { background: linear-gradient(100deg, transparent, rgba(218, 13, 13, 0.35), transparent); }
-.btn:hover::after { left: 130%; }
+.btn:hover::after { transform: translateX(475%) skewX(-20deg); }
 .js-anim .hero__ctas .btn:first-child::after,
 .js-anim .tickets .btn::after,
 .js-anim .nav .btn::after { animation: shine 4s ease-in-out 3s infinite; }
 @keyframes shine {
-  0%, 70% { left: -60%; }
-  100%    { left: 130%; }
+  0%, 70% { transform: translateX(0) skewX(-20deg); }
+  100%    { transform: translateX(475%) skewX(-20deg); }
 }
 .js-anim .tickets .btn { animation: engine-glow 2.2s ease-in-out infinite; }
 @keyframes engine-glow {
@@ -202,11 +164,15 @@ main { overflow-x: clip; }
 .feature__media::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: -200px;
+  right: 0;
   background: repeating-linear-gradient(-60deg, transparent 0 40px, rgba(255, 255, 255, 0.05) 40px 44px);
-  animation: stripes 6s linear infinite;
 }
-@keyframes stripes { to { background-position: 200px 0; } }
+/* se mueve con transform (no repinta) */
+.js-anim .feature__media::after { animation: stripes 6s linear infinite; }
+@keyframes stripes { to { transform: translateX(200px); } }
 .feature:hover .feature__media img { transform: scale(1.05); }
 .feature__media img { transition: transform 0.6s ease; }
 
@@ -228,9 +194,11 @@ main { overflow-x: clip; }
 .legend button:hover b { transform: scale(1.15) rotate(-8deg); }
 
 /* ---------- Bandas de bandera a cuadros en movimiento ---------- */
+.js-anim .news::before,
+.js-anim .news::after { left: -32px; }
 .js-anim .news::before { animation: track 0.9s linear infinite; }
 .js-anim .news::after  { animation: track 0.9s linear infinite reverse; }
-@keyframes track { to { background-position: 32px 0; } }
+@keyframes track { to { transform: translateX(32px); } }
 
 /* ---------- Auto del personaje que trae el logo ---------- */
 .hero-car {

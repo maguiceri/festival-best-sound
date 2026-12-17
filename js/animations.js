@@ -8,26 +8,32 @@
     return;
   }
 
-  /* ---------- Scroll: progreso del auto + neumático que rueda ---------- */
-  let ticking = false;
-  let stopTimer;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      root.style.setProperty("--p", p.toFixed(4));
-      root.style.setProperty("--scroll", Math.round(scrollY));
+  /* ---------- Scroll: las líneas de carril avanzan con la página ----------
+     Solo se mueve una capa fija con transform (lo hace la placa de video):
+     no se tocan variables del documento, que obligarían a recalcular
+     los estilos de toda la página en cada cuadro. */
+  const lanes = document.querySelector(".pista-lanes");
+  if (lanes) {
+    let ticking = false;
+    const moveLanes = () => {
       ticking = false;
-    });
-    root.classList.add("is-scrolling");
-    clearTimeout(stopTimer);
-    stopTimer = setTimeout(() => root.classList.remove("is-scrolling"), 160);
+      // 110px = largo de un trazo + espacio; 1.45 = un poco más rápido que la página
+      lanes.style.transform = `translate3d(0, ${-((scrollY * 1.45) % 110)}px, 0)`;
+    };
+    addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(moveLanes); }
+    }, { passive: true });
+    moveLanes();
   }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
+
+  /* ---------- Animaciones continuas: solo corren lo que está a la vista ---------- */
+  // secciones y, dentro de ellas, las piezas que se animan todo el tiempo
+  const zones = document.querySelectorAll("main > *, .site-footer, .banner-lane, .flag, .news, .gantry");
+  const zio = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)),
+    { rootMargin: "150px 0px" }
+  );
+  zones.forEach((z) => zio.observe(z));
 
   const hero = document.querySelector(".hero");
 

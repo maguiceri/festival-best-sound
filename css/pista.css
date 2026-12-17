@@ -2,16 +2,14 @@
    El fondo de toda la web es una pista de carreras.
    - Asfalto en toda la superficie.
    - Cordones rojos y blancos en los dos bordes + línea blanca de borde.
-   - Líneas de carril tenues que se mueven levemente al scrollear
-     (parallax) para dar sensación de avance sin distraer.
-   Todo es CSS sobre <body>: no tapa ni compite con el contenido.
+   - Líneas de carril tenues que avanzan al scrollear (capa .pista-lanes)
+     para dar sensación de avance sin distraer.
    ========================================================= */
 
 .pista {
   --curb: clamp(8px, 1.3vw, 18px);   /* ancho del cordón */
   --edge: calc(var(--curb) + 6px);   /* posición de la línea blanca */
   --lane: rgba(255, 255, 255, 0.07); /* líneas de carril, muy tenues */
-  --lane-shift: calc(var(--scroll, 0) * -0.45px);
 
   background-color: #161616;
   background-image:
@@ -21,9 +19,6 @@
     /* línea blanca de borde */
     linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
     linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-    /* líneas de carril (dashes) */
-    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%),
-    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%),
     /* grano de asfalto */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:
@@ -31,18 +26,30 @@
     var(--curb) 64px,
     3px 100%,
     3px 100%,
-    4px 110px,
-    4px 110px,
     160px 160px;
   background-position:
     left top,
     right top,
     left var(--edge) top,
     right var(--edge) top,
-    33.33% var(--lane-shift),
-    66.66% var(--lane-shift),
     0 0;
-  background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, repeat-y, repeat-y, repeat;
+  background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, repeat;
+}
+
+/* Líneas de carril: capa fija aparte que js/animations.js mueve con transform
+   al scrollear (barato: no repinta ni recalcula el resto de la página) */
+.pista-lanes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100vh + 110px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%) 33.33% 0 / 4px 110px repeat-y,
+    linear-gradient(180deg, var(--lane) 0 50%, transparent 50%) 66.66% 0 / 4px 110px repeat-y;
+  will-change: transform;
 }
 
 /* Las secciones dejan ver la pista */
@@ -254,38 +261,64 @@
   background: transparent;
 }
 
-/* ---------- Banderas flameando (sponsors) ----------
-   Las ondas de los bordes y los pliegues corren hacia el extremo libre. */
-.flag {
-  --wave: 260px; /* largo de cada onda */
-  position: relative;
-  /* la sombra va en el contenedor: la máscara de la tela la recortaría */
-  filter: drop-shadow(12px 20px 14px rgba(0, 0, 0, 0.6));
+/* ---------- Telas flameando (banderín y banderas de sponsors) ----------
+   Las ondas de los bordes y los pliegues corren hacia el extremo libre.
+   Para que no se redibuje la tela en cada cuadro, todo se mueve con
+   transform (lo resuelve la placa de video):
+   .cloth          marco fijo que recorta (y se balancea)
+   .cloth__mover   lleva la forma ondulada (máscara) y se desliza → las ondas avanzan
+   .cloth__inner   el contenido, deslizado al revés → queda quieto */
+.flag,
+.banner { --wave: 260px; /* largo de cada onda */ }
+.flag { position: relative; }
+/* Sombra fija detrás de la tela (se pinta una sola vez) */
+.flag::before,
+.banner::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 24px 0;
+  box-shadow: 10px 16px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
-.flag__cloth {
+.cloth {
+  --flap: 1.8s;
   position: relative;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
+  z-index: 1;
+  overflow: hidden;
   transform-origin: 0 50%;
 }
-.flag__cloth::after {
+.cloth__mover {
+  width: calc(100% + var(--wave));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
+}
+.cloth__inner {
+  position: relative;
+  width: calc(100% - var(--wave));
+  overflow: hidden;
+}
+.cloth__inner::after {
   /* pliegues de la tela, alineados con las ondas */
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--wave));
+  right: 0;
   z-index: 3;
   pointer-events: none;
   background: linear-gradient(90deg,
     rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.12) 25%, rgba(0, 0, 0, 0.3) 50%,
     rgba(255, 255, 255, 0.12) 75%, rgba(0, 0, 0, 0.3) 100%) 0 0 / var(--wave) 100% repeat-x;
 }
-.js-anim .flag__cloth { animation: flag-flap 1.8s linear infinite, flag-sway 3.2s ease-in-out infinite; }
-.js-anim .flag__cloth::after { animation: flag-folds 1.8s linear infinite; }
-@keyframes flag-flap {
-  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
-  to   { -webkit-mask-position: var(--wave) 0; mask-position: var(--wave) 0; }
-}
-@keyframes flag-folds { to { background-position: var(--wave) 0; } }
+.js-anim .cloth { animation: flag-sway 3.3s ease-in-out infinite; }
+.js-anim .cloth__mover { animation: cloth-wave var(--flap) linear infinite; will-change: transform; }
+.js-anim .cloth__inner { animation: cloth-hold var(--flap) linear infinite; }
+.js-anim .cloth__inner::after { animation: flag-folds var(--flap) linear infinite; }
+@keyframes cloth-wave { from { transform: translateX(calc(-1 * var(--wave))); } to { transform: none; } }
+@keyframes cloth-hold { from { transform: translateX(var(--wave)); } to { transform: none; } }
+@keyframes flag-folds { from { transform: none; } to { transform: translateX(var(--wave)); } }
 @keyframes flag-sway {
   0%, 100% { transform: skewY(0deg) scaleY(1); }
   50%      { transform: skewY(1.2deg) scaleY(0.97); }
@@ -293,9 +326,8 @@
 
 /* Sponsors: banderas blancas con el logo */
 .sponsors { gap: clamp(2rem, 5vw, 3.5rem); }
-.flag--sponsor { --wave: 180px; }
-.flag--sponsor .sponsor.flag__cloth {
-  width: clamp(240px, 30vw, 340px);
+.flag--sponsor { --wave: 180px; width: clamp(240px, 30vw, 340px); }
+.flag--sponsor .sponsor {
   height: clamp(160px, 20vw, 220px);
   padding: 1.75rem 1.5rem;
   border: 0;
@@ -311,8 +343,10 @@
   object-fit: contain;
 }
 /* cada bandera flamea a su ritmo */
-.flag--sponsor:nth-child(2) .flag__cloth,
-.flag--sponsor:nth-child(2) .flag__cloth::after { animation-delay: -0.7s; }
+.flag--sponsor:nth-child(2) .cloth { animation-delay: -1.2s; }
+.flag--sponsor:nth-child(2) .cloth__mover,
+.flag--sponsor:nth-child(2) .cloth__inner,
+.flag--sponsor:nth-child(2) .cloth__inner::after { animation-delay: -0.7s; }
 
 @media (max-width: 600px) {
   .gantry__item { gap: 0.8rem; padding: 0.7rem 0; }
@@ -321,7 +355,7 @@
   .gantry__logo { width: 84px; height: 48px; }
   .flag { --wave: 180px; }
   .flag--sponsor { width: 100%; }
-  .flag--sponsor .sponsor.flag__cloth { width: 100%; height: 170px; }
+  .flag--sponsor .sponsor { height: 170px; }
 }
 
 /* ---------- Destacado: banderín que sostiene el personaje ----------
@@ -341,36 +375,25 @@
   --wave: 280px;
   position: relative;
   padding-bottom: calc(var(--drop) + var(--cw) * 0.6);
-  filter: drop-shadow(12px 20px 14px rgba(0, 0, 0, 0.55));
+}
+.banner::before {
+  left: var(--px);
+  top: 30px;
+  bottom: calc(var(--drop) + var(--cw) * 0.6 + 30px);
 }
 .banner__cloth {
-  position: relative;
-  z-index: 1;
+  --flap: 1.9s;
   margin: 0 0 0 var(--px);
+}
+.banner .feature.cloth__inner {
+  margin: 0;
   border-radius: 0;
   box-shadow: none;
-  overflow: hidden;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q50 0 100 5 T200 5 V95 Q150 100 100 95 T0 95 Z'/%3E%3C/svg%3E") 0 0 / var(--wave) 100% repeat-x;
-  transform-origin: 0 50%;
 }
 .banner .feature__media { min-height: clamp(280px, 30vw, 400px); }
 .banner .feature__body { padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
 .banner .feature__body h3 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 .banner .feature__body p { font-size: clamp(1rem, 1.5vw, 1.15rem); }
-.banner__cloth::after {
-  /* pliegues de la tela, alineados con las ondas */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.12) 25%, rgba(0, 0, 0, 0.3) 50%,
-    rgba(255, 255, 255, 0.12) 75%, rgba(0, 0, 0, 0.3) 100%) 0 0 / var(--wave) 100% repeat-x;
-}
-.js-anim .banner__cloth { animation: flag-flap 1.9s linear infinite, flag-sway 3.4s ease-in-out infinite; }
-.js-anim .banner__cloth::after { animation: flag-folds 1.9s linear infinite; }
 
 .banner__holder {
   position: absolute;
@@ -391,6 +414,7 @@
   height: 100%;
   object-fit: contain;
   transform: scaleX(-1); /* mira hacia el banderín, con la mano del lado del palo */
+  filter: drop-shadow(10px 16px 12px rgba(0, 0, 0, 0.5));
 }
 /* la cabeza va por delante del palo */
 .banner__holder--head { z-index: 5; }
@@ -437,7 +461,9 @@
 }
 .banner__arrow { display: inline-block; transition: transform 0.2s ease; }
 .banner__cta:hover .banner__arrow { transform: translateX(4px); }
-.js-anim .banner__cta { animation: engine-glow 2.2s ease-in-out infinite; }
+/* late suave para llamar la atención (con transform: no redibuja la tela) */
+.js-anim .banner__cta { animation: cta-pulse 2.2s ease-in-out infinite; }
+@keyframes cta-pulse { 0%, 100% { transform: none; } 50% { transform: scale(1.045); } }
 .js-anim .banner__cta::after { animation: shine 4s ease-in-out 1s infinite; }
 .js-anim .banner__arrow { animation: cta-nudge 1.6s ease-in-out infinite; }
 @keyframes cta-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }

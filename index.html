@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/pista.css">
   <link rel="stylesheet" href="css/personaje.css">
+  <!-- la imagen del auto de la intro se pide temprano para que no demore la entrada -->
+  <link rel="preload" as="image" href="assets/personaje/auto.webp" type="image/webp">
   <script>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anim");
     setTimeout(function () { document.documentElement.classList.add("is-go"); }, 5000);
@@ -24,6 +26,7 @@
 </head>
 <body class="pista">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="pista-lanes" aria-hidden="true"></div>
 
   <!-- Íconos del programa -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Best Sound — ir al inicio">
-        <img src="assets/partners/best-sound.png" alt="Best Sound" width="125" height="200">
+        <img src="assets/partners/best-sound.webp" alt="Best Sound" width="125" height="200">
       </a>
       <nav class="nav" aria-label="Principal">
         <a href="index.html" aria-current="page">Inicio</a>
@@ -57,11 +60,11 @@
       <div class="wrap">
         <h1 id="hero-title" class="sr-only">Festival Best Sound 2027</h1>
         <div class="hero__logos">
-          <img class="hero__logo" src="assets/logo/logo-principal.svg" alt="Festival Best Sound 2027" width="520" height="359">
+          <img class="hero__logo" src="assets/logo/logo-principal.svg" fetchpriority="high" alt="Festival Best Sound 2027" width="520" height="359">
           <span class="hero__plus" aria-hidden="true">+</span>
           <div class="hero__cause">
             <small>En apoyo a</small>
-            <img class="hero__cause-logo" src="assets/partners/aldeas-infantiles-blanco.png" alt="Aldeas Infantiles SOS Uruguay" width="900" height="253">
+            <img class="hero__cause-logo" src="assets/partners/aldeas-infantiles-blanco.webp" alt="Aldeas Infantiles SOS Uruguay" width="900" height="253">
           </div>
         </div>
 
@@ -80,7 +83,7 @@
         </div>
 
         <div class="hero__support">
-          <img class="hero__gov-logo" src="assets/partners/intendencia-colonia-negativo.png" alt="Intendencia de Colonia — Declarado de Interés Departamental" width="1000" height="145">
+          <img class="hero__gov-logo" src="assets/partners/intendencia-colonia-negativo.webp" alt="Intendencia de Colonia — Declarado de Interés Departamental" width="1000" height="145">
         </div>
 
         <div class="hero__ctas">
@@ -136,7 +139,9 @@
              Todo (personaje, palo y tela) sale desde el costado al pasar. -->
         <div class="banner-lane">
         <div class="banner">
-          <article class="feature banner__cloth">
+          <div class="banner__cloth cloth">
+          <div class="cloth__mover">
+          <article class="feature cloth__inner">
             <div class="feature__media">
               <!-- Reemplazar por <img src="assets/traylers-uy.jpg" alt="Rossina y Alexander de Traylers UY"> -->
               Imagen: Rossina y Alexander — Traylers UY
@@ -148,6 +153,8 @@
               <a class="btn banner__cta" href="entradas.html">Conseguí tu entrada <span class="banner__arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
+          </div>
+          </div>
           <span class="banner__pole" aria-hidden="true"></span>
           <div class="banner__holder" aria-hidden="true">
             <img src="assets/personaje/personaje-senalando.webp" alt="" width="566" height="640" loading="lazy">
@@ -220,10 +227,18 @@
         <h2 id="sponsors-title" class="display section-title">Sponsors</h2>
         <div class="sponsors">
           <div class="flag flag--sponsor">
-            <div class="sponsor flag__cloth"><img src="assets/partners/cmu.png" alt="Centro Motociclista del Uruguay" width="307" height="300" loading="lazy"></div>
+            <div class="flag__cloth cloth">
+              <div class="cloth__mover">
+                <div class="sponsor cloth__inner"><img src="assets/partners/cmu.png" alt="Centro Motociclista del Uruguay" width="307" height="300" loading="lazy"></div>
+              </div>
+            </div>
           </div>
           <div class="flag flag--sponsor">
-            <div class="sponsor flag__cloth"><img src="assets/partners/fum.png" alt="FUM — Federación Uruguaya de Motociclismo" width="287" height="221" loading="lazy"></div>
+            <div class="flag__cloth cloth">
+              <div class="cloth__mover">
+                <div class="sponsor cloth__inner"><img src="assets/partners/fum.webp" alt="FUM — Federación Uruguaya de Motociclismo" width="287" height="221" loading="lazy"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -237,7 +252,7 @@
   <footer class="site-footer">
     <div class="footer__top">
       <div class="wrap">
-        <img src="assets/logo/logo-principal-byn.png" alt="Festival Best Sound 2027" width="78" height="54">
+        <img src="assets/logo/logo-principal-byn.webp" alt="Festival Best Sound 2027" width="78" height="54" loading="lazy">
         <p><strong>Festival Best Sound 2027</strong> · en apoyo a Aldeas Infantiles</p>
         <div class="footer__links">
           <a href="#" rel="noopener">Instagram</a>
@@ -253,8 +268,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/personaje.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/personaje.js" defer></script>
 </body>
 </html>
