@@ -68,3 +68,100 @@
 .tickets h1 {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
+
+/* Sin viñeta oscura en los bordes del inicio (generaba un corte al terminar) */
+.hero::before {
+  background: radial-gradient(60% 55% at 50% 38%, rgba(218, 13, 13, 0.22), transparent 70%);
+}
+
+/* =========================================================
+   El contenido como parte de la pista
+   ========================================================= */
+
+/* 1. Títulos pintados en el asfalto (pintura blanca algo gastada) */
+.section .section-title {
+  color: #f2f2f2;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23w)'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23w)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 140px;
+          mask-size: 140px;
+  text-shadow: none;
+}
+/* al aparecer, se "pinta" de izquierda a derecha */
+.js-anim .section .section-title[data-reveal] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 100% 0 0);
+}
+.js-anim .section .section-title[data-reveal].is-in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms);
+}
+
+/* 2. Cada sección es un sector del circuito */
+.section[data-sector] { position: relative; }
+.section[data-sector]::before {
+  /* línea de cronometraje pintada de cordón a cordón */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--curb) + 8px);
+  right: calc(var(--curb) + 8px);
+  height: 6px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 46px, transparent 46px 66px);
+}
+.section[data-sector]::after {
+  /* cartel del sector */
+  content: "SECTOR " attr(data-sector);
+  position: absolute;
+  top: 16px;
+  left: calc(var(--curb) + 14px);
+  padding: 0.3rem 0.6rem;
+  background: #000;
+  border-left: 4px solid var(--sky);
+  color: var(--light);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.14em;
+}
+
+/* 3. Los carteles se levantan desde el asfalto */
+.js-anim [data-reveal="up"],
+.js-anim [data-reveal="pop"] {
+  opacity: 0;
+  filter: none;
+  transform: perspective(900px) rotateX(72deg) translateY(30px);
+  transform-origin: 50% 100%;
+}
+
+/* 4. Sponsors montados sobre el guardarraíl */
+.sponsors {
+  position: relative;
+  padding-bottom: 30px;
+}
+.sponsors::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw + var(--curb) + 8px);
+  right: calc(50% - 50vw + var(--curb) + 8px);
+  bottom: 0;
+  height: 30px;
+  border-radius: 3px;
+  background:
+    /* postes */
+    repeating-linear-gradient(90deg, transparent 0 116px, rgba(0, 0, 0, 0.55) 116px 124px),
+    /* chapa ondulada del guardarraíl */
+    linear-gradient(180deg, #e6e6e6 0, #9a9a9a 22%, #f2f2f2 38%, #8a8a8a 55%, #d8d8d8 72%, #6f6f6f 100%);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+.sponsor {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -12px; /* el cartel apoya sobre la baranda */
+  border: 3px solid #111;
+}
+
+/* Las tarjetas blancas mantienen texto oscuro (contraste) */
+.day, .sponsor { color: var(--black); }

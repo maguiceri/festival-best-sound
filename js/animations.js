@@ -327,7 +327,7 @@
     [".day", "up", 150],
     [".day__item", "left", 70],
     [".feature", "up", 0],
-    [".map", "left", 0],
+    [".map", "up", 0],
     [".map .zone", "pop", 60],
     [".legend li", "right", 50],
     [".news .wrap > *", "up", 100],
@@ -339,25 +339,32 @@
     [".footer__top .wrap > *", "up", 100],
   ];
 
+  // Se observa un contenedor estable (sin transformar) y no el elemento en sí:
+  // los elementos arrancan recortados o "acostados" y el navegador no los detectaría.
+  function reveal(el) {
+    el.classList.add("is-in");
+    // al terminar, se limpia para que los hover respondan sin demora
+    const d = parseInt(el.style.getPropertyValue("--d")) || 0;
+    setTimeout(() => {
+      el.removeAttribute("data-reveal");
+      el.classList.remove("is-in");
+      el.style.removeProperty("--d");
+    }, 1200 + d);
+  }
+  const byTrigger = new Map();
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        const el = e.target;
-        el.classList.add("is-in");
-        io.unobserve(el);
-        // al terminar, se limpia para que los hover respondan sin demora
-        const d = parseInt(el.style.getPropertyValue("--d")) || 0;
-        setTimeout(() => {
-          el.removeAttribute("data-reveal");
-          el.classList.remove("is-in");
-          el.style.removeProperty("--d");
-        }, 1200 + d);
+        (byTrigger.get(e.target) || []).forEach(reveal);
+        byTrigger.delete(e.target);
+        io.unobserve(e.target);
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0, rootMargin: "0px 0px -12% 0px" }
   );
 
+  const marked = [];
   groups.forEach(([sel, dir, step]) => {
     const counters = new Map();
     document.querySelectorAll(sel).forEach((el) => {
@@ -366,7 +373,13 @@
       counters.set(el.parentElement, n + 1);
       el.setAttribute("data-reveal", dir);
       if (step) el.style.setProperty("--d", `${n * step}ms`);
-      io.observe(el);
+      marked.push(el);
     });
+  });
+  marked.forEach((el) => {
+    let t = el.parentElement;
+    while (t && t.parentElement && t.closest("[data-reveal]")) t = t.parentElement;
+    if (!byTrigger.has(t)) { byTrigger.set(t, []); io.observe(t); }
+    byTrigger.get(t).push(el);
   });
 })();

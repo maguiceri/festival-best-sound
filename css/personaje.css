@@ -36,7 +36,7 @@
   .pj-point { --h: 200px; --hide: 56px; right: 0; }
 }
 @media (max-width: 480px) {
-  .pj-point { --h: 140px; --hide: 38px; right: -14px; }
+  .pj-point { --h: 118px; --hide: 32px; right: -14px; }
 }
 
 /* ---------- Animación (solo si no se pidió reducir movimiento) ---------- */
