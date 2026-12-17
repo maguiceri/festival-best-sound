@@ -257,36 +257,6 @@ main { overflow-x: clip; }
 }
 .js-anim .section-title.is-in::after { transform: skewX(-25deg) scaleX(1); }
 
-/* ---------- Programa ---------- */
-.day { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.day:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
-.day__item { position: relative; }
-.day__item::before {
-  /* marca de neumático que pasa al hover */
-  content: "";
-  position: absolute;
-  left: -1.4rem;
-  right: -1.4rem;
-  top: 0;
-  bottom: 0;
-  z-index: 0;
-  background: linear-gradient(90deg, transparent, rgba(218, 13, 13, 0.08) 40%, rgba(218, 13, 13, 0.08) 60%, transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
-  pointer-events: none;
-}
-.day__item:hover::before { transform: scaleX(1); }
-.day__item > * { position: relative; z-index: 1; }
-.day__item:hover .day__icon { animation: rev 0.45s linear; }
-@keyframes rev {
-  0%, 100% { transform: skewX(-8deg); }
-  20% { transform: skewX(-8deg) translateX(-3px) rotate(-4deg); }
-  40% { transform: skewX(-8deg) translateX(3px) rotate(4deg); }
-  60% { transform: skewX(-8deg) translateX(-2px); }
-  80% { transform: skewX(-8deg) translateX(2px); }
-}
-
 /* Destacado */
 .feature__media { overflow: hidden; }
 .feature__media::after {

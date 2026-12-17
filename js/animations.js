@@ -310,8 +310,6 @@
     // [selector, dirección, escalonado en ms]
     [".section-title", "left", 0],
     [".section .eyebrow, .page-hero .eyebrow", "left", 0],
-    [".day", "up", 150],
-    [".day__item", "left", 70],
     [".feature", "up", 0],
     [".map", "up", 0],
     [".map .zone", "pop", 60],
@@ -368,4 +366,35 @@
     if (!byTrigger.has(t)) { byTrigger.set(t, []); io.observe(t); }
     byTrigger.get(t).push(el);
   });
+
+  /* ---------- Programa: señalética de circuito ---------- */
+  // Carteles de borde de pista: giran desde el costado y quedan de frente
+  // cuando su parte de arriba llega a ~55% de la pantalla.
+  const boards = [...document.querySelectorAll(".board")];
+  if (boards.length) {
+    let pending = false;
+    const update = () => {
+      pending = false;
+      const vh = innerHeight;
+      boards.forEach((b) => {
+        const top = b.getBoundingClientRect().top;
+        const t = Math.min(1, Math.max(0, (vh - top) / (vh * 0.45)));
+        b.style.setProperty("--t", t.toFixed(3));
+      });
+    };
+    const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  }
+  // Pórtico de largada: las 5 luces se prenden una por una al llegar
+  const gio = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-lit");
+      gio.unobserve(e.target);
+    }),
+    { rootMargin: "0px 0px -30% 0px" }
+  );
+  document.querySelectorAll(".gantry").forEach((g) => gio.observe(g));
 })();
