@@ -438,6 +438,13 @@
   height: var(--ch);
   pointer-events: none;
 }
+/* El personaje entra desde el costado de la pantalla cuando aparece el banderín
+   y agarra el palo; se va si dejás el banderín atrás */
+.js-anim .banner__holder {
+  transform: translateX(calc(-1 * (var(--cw) + 18vw)));
+  transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.js-anim .banner.is-on .banner__holder { transform: none; }
 .banner__holder img {
   display: block;
   width: 100%;
@@ -448,9 +455,9 @@
 .banner__pole {
   /* palo: baja desde arriba del banderín hasta la mano del personaje */
   position: absolute;
-  z-index: 2; /* arriba de la tela, debajo del personaje (z-index 3): la mano lo tapa */
+  z-index: 4; /* adelante de la mano del personaje: así parece que lo agarra */
   top: -16px;
-  bottom: calc(var(--ch) * 0.3);
+  bottom: calc(var(--ch) * 0.18);
   left: calc(var(--cw) * var(--hand) - 7px);
   width: 14px;
   border-radius: 7px;

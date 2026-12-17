@@ -28,4 +28,13 @@
       ).observe(avoid);
     }
   });
+
+  // Personaje del banderín: entra desde el costado cuando el banderín está a la vista
+  const banner = document.querySelector(".banner");
+  if (banner) {
+    new IntersectionObserver(
+      ([e]) => banner.classList.toggle("is-on", e.isIntersecting),
+      { threshold: 0.3 }
+    ).observe(banner);
+  }
 })();
