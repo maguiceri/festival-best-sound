@@ -231,8 +231,6 @@ main { overflow-x: clip; }
 .js-anim .news::before { animation: track 0.9s linear infinite; }
 .js-anim .news::after  { animation: track 0.9s linear infinite reverse; }
 @keyframes track { to { background-position: 32px 0; } }
-.js-anim .site-footer .checker { animation: track-lg 1.6s linear infinite; }
-@keyframes track-lg { to { background-position: 48px 0; } }
 
 /* ---------- Auto del personaje que trae el logo ---------- */
 .hero-car {

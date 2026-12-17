@@ -92,34 +92,6 @@
   transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms);
 }
 
-/* 2. Cada sección es un sector del circuito */
-.section[data-sector] { position: relative; }
-.section[data-sector]::before {
-  /* línea de cronometraje pintada de cordón a cordón */
-  content: "";
-  position: absolute;
-  top: 0;
-  left: calc(var(--curb) + 8px);
-  right: calc(var(--curb) + 8px);
-  height: 6px;
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 46px, transparent 46px 66px);
-}
-.section[data-sector]::after {
-  /* cartel del sector */
-  content: "SECTOR " attr(data-sector);
-  position: absolute;
-  top: 16px;
-  left: calc(var(--curb) + 14px);
-  padding: 0.3rem 0.6rem;
-  background: #000;
-  border-left: 4px solid var(--sky);
-  color: var(--light);
-  font-size: 0.72rem;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 0.14em;
-}
-
 /* 3. Los carteles se levantan desde el asfalto */
 .js-anim [data-reveal="up"],
 .js-anim [data-reveal="pop"] {
@@ -455,6 +427,21 @@
   background: radial-gradient(circle at 35% 35%, #fff, #bdbdbd 45%, #6a6a6a);
 }
 
+/* Botón del banderín: bien visible, por encima de los pliegues de la tela */
+.banner__cta {
+  z-index: 4;
+  padding: 0.95rem 1.6rem;
+  font-size: 1rem;
+  border-color: #fff;
+  box-shadow: 0 8px 22px rgba(218, 13, 13, 0.45);
+}
+.banner__arrow { display: inline-block; transition: transform 0.2s ease; }
+.banner__cta:hover .banner__arrow { transform: translateX(4px); }
+.js-anim .banner__cta { animation: engine-glow 2.2s ease-in-out infinite; }
+.js-anim .banner__cta::after { animation: shine 4s ease-in-out 1s infinite; }
+.js-anim .banner__arrow { animation: cta-nudge 1.6s ease-in-out infinite; }
+@keyframes cta-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
+
 @media (max-width: 760px) {
   .banner {
     --ch: 230px;
@@ -463,6 +450,15 @@
   }
   .banner .feature__media { min-height: 220px; }
   /* que "Escenario" entre entero en celulares angostos */
-  .banner .feature__body { padding: 2rem 1.25rem 2.25rem 1.6rem; }
+  /* abajo deja lugar para que el borde ondulado de la tela no corte el botón */
+  .banner .feature__body { padding: 2rem 1.25rem 3.4rem 1.6rem; }
+  .banner .feature__body .banner__cta {
+    align-self: stretch;
+    margin-top: 1.4rem;
+    padding: 0.9rem 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: center;
+  }
   .banner .feature__body h3 { font-size: clamp(1.55rem, 7.4vw, 2.1rem); }
 }
