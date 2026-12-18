@@ -88,3 +88,45 @@ const CONFIG = {
 
 // Año en el footer
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+// Aviso "¿Todavía no tenés tu entrada?" → lleva a la página de entradas.
+// Aparece al dejar atrás el inicio; no se muestra en Entradas, ni mientras
+// se ven otros botones de entradas; si lo cerrás, no vuelve en esta visita.
+(function ticketNudge() {
+  if (/entradas\.html$/.test(location.pathname)) return;
+  try { if (sessionStorage.getItem("fbs-nudge-off") === "1") return; } catch (e) {}
+
+  const box = document.createElement("aside");
+  box.className = "nudge";
+  box.setAttribute("aria-label", "Entradas");
+  box.innerHTML =
+    '<p class="nudge__text">¿Todavía no tenés tu entrada?</p>' +
+    '<a class="nudge__btn" href="entradas.html">Conseguila acá <span aria-hidden="true">→</span></a>' +
+    '<button class="nudge__close" type="button" aria-label="Cerrar aviso">×</button>';
+  document.body.appendChild(box);
+
+  // otros botones de entradas: mientras alguno esté a la vista, el aviso se esconde
+  // (también el pie de página, para no taparle los enlaces)
+  const ctas = [...document.querySelectorAll('main a[href="entradas.html"], .site-footer')];
+  const hero = document.querySelector(".hero, .page-hero");
+  let pastHero = !hero;
+  const seen = new Set();
+  const sync = () => box.classList.toggle("is-on", pastHero && seen.size === 0);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.target === hero) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      else if (e.isIntersecting) seen.add(e.target);
+      else seen.delete(e.target);
+    });
+    sync();
+  });
+  if (hero) io.observe(hero);
+  ctas.forEach((a) => io.observe(a));
+
+  box.querySelector(".nudge__close").addEventListener("click", () => {
+    box.classList.remove("is-on");
+    try { sessionStorage.setItem("fbs-nudge-off", "1"); } catch (e) {}
+    setTimeout(() => box.remove(), 400);
+  });
+})();
