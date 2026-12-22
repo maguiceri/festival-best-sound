@@ -106,8 +106,9 @@ document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new D
   document.body.appendChild(box);
 
   // otros botones de entradas: mientras alguno esté a la vista, el aviso se esconde
-  // (también el pie de página, para no taparle los enlaces)
-  const ctas = [...document.querySelectorAll('main a[href="entradas.html"], .site-footer')];
+  // (también el pie de página, para no taparle los enlaces, y el mapa,
+  // donde aparece el personaje en la esquina de abajo)
+  const ctas = [...document.querySelectorAll('main a[href="entradas.html"], .site-footer, #mapa')];
   const hero = document.querySelector(".hero, .page-hero");
   let pastHero = !hero;
   const seen = new Set();
