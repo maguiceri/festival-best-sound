@@ -176,22 +176,41 @@ main { overflow-x: clip; }
 .feature:hover .feature__media img { transform: scale(1.05); }
 .feature__media img { transition: transform 0.6s ease; }
 
-/* ---------- Mapa ---------- */
-.zone.is-active b { position: relative; }
-.zone.is-active b::after {
+/* ---------- Mapa: los puntos caen uno por uno y después laten ---------- */
+.js-anim .map__stage:not(.is-in) .pin { opacity: 0; }
+.js-anim .map__stage.is-in .pin { animation: pin-drop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 0.11s + 0.2s) backwards; }
+.js-anim .map__stage.is-in .pin__ico { animation: pin-bob 2.6s ease-in-out calc(var(--i) * 0.23s + 1.8s) infinite; }
+@keyframes pin-drop {
+  from { opacity: 0; transform: translateY(-60px) scale(0.4); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pin-bob {
+  0%, 100% { transform: none; }
+  50%      { transform: translateY(-4px); }
+}
+.pin { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pin:hover, .pin.is-active { transform: scale(1.18); }
+/* onda que sale de cada punto */
+.pin::after {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   border-radius: 50%;
-  border: 2px solid #fff;
-  animation: ping 1.2s ease-out infinite;
+  border: 3px solid var(--c);
+  opacity: 0;
+  pointer-events: none;
 }
+.js-anim .map__stage.is-in .pin::after { animation: ping 2.6s ease-out calc(var(--i) * 0.23s + 1.6s) infinite; }
+.js-anim .map__stage.is-in .pin.is-active::after { animation: ping 1s ease-out infinite; }
 @keyframes ping {
-  from { transform: scale(1); opacity: 1; }
-  to   { transform: scale(2.6); opacity: 0; }
+  from { transform: scale(1); opacity: 0.9; }
+  to   { transform: scale(2.2); opacity: 0; }
 }
-.legend button b { transition: transform 0.2s; }
-.legend button:hover b { transform: scale(1.15) rotate(-8deg); }
+/* las flechas del camino de entrada: el ingreso titila suave */
+.js-anim .map__stage.is-in .map__ingreso { animation: ingreso 1.6s ease-in-out infinite; }
+@keyframes ingreso {
+  0%, 100% { transform: translate(-50%, -50%) rotate(14deg); }
+  50%      { transform: translate(-62%, -50%) rotate(14deg); }
+}
 
 /* ---------- Bandas de bandera a cuadros en movimiento ---------- */
 .js-anim .news::before,
@@ -250,6 +269,3 @@ main { overflow-x: clip; }
   text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
 }
 
-/* El brillo de .btn usa position: relative; el botón del mapa va superpuesto en la esquina */
-.btn.map__more { position: absolute; }
-@media (max-width: 600px) { .btn.map__more { position: static; } }

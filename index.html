@@ -69,8 +69,8 @@
         </div>
 
         <p class="hero__tagline">Un festival en apoyo a <strong>Aldeas Infantiles</strong></p>
-        <p class="display hero__date">Sábado 20 <span>y</span> Domingo 21</p>
-        <p class="hero__where">[LUGAR] · [HORARIO]</p>
+        <p class="display hero__date">20 <span>y</span> 21 de febrero</p>
+        <p class="hero__where"><a href="https://maps.app.goo.gl/nTCHQeRBFYTDDgB56" target="_blank" rel="noopener"><span class="hero__pin" aria-hidden="true"></span>Granja Arenas · Ruta 1 km 167</a></p>
 
         <div class="countdown" data-countdown>
           <p class="countdown__label">FALTAN</p>
@@ -172,41 +172,82 @@
       <div class="wrap">
         <div class="map-head">
           <p class="eyebrow">Ubicate en el predio</p>
-          <h2 id="mapa-title" class="display section-title">Mapa del evento</h2>
+          <h2 id="mapa-title" class="display section-title">Mapa del predio</h2>
+          <p class="map-where"><span class="map-where__pin" aria-hidden="true"></span> Granja Arenas · Ruta 1 km 167 · Colonia</p>
         </div>
 
         <div class="map-layout">
           <div class="map">
-            <div class="map__grid">
-              <div class="zone zone--1" data-zone="1"><span><b>1</b>Escenario</span></div>
-              <div class="zone zone--2" data-zone="2"><span><b>2</b>Pista de motocross</span></div>
-              <div class="zone zone--3" data-zone="3"><span><b>3</b>Exhibición autos y motos</span></div>
-              <div class="zone zone--4" data-zone="4"><span><b>4</b>Zona audio car</span></div>
-              <div class="zone zone--5" data-zone="5"><span><b>5</b>Merch / Comidas / Baños</span></div>
-              <div class="zone zone--6" data-zone="6"><span><b>6</b>Entrada / Estacionamiento</span></div>
-              <div class="zone zone--7" data-zone="7"><span><b>7</b>Camping</span></div>
+            <div class="map__stage">
+              <img class="map__img" src="assets/mapa/predio-1300.webp" srcset="assets/mapa/predio-760.webp 760w, assets/mapa/predio-1300.webp 1298w" sizes="(max-width: 900px) 94vw, 860px" alt="" width="1298" height="937" loading="lazy" decoding="async">
+              <svg class="map__areas" viewBox="0 0 1080 779.25" preserveAspectRatio="none" aria-hidden="true">
+                <polygon class="area area--act" data-area="autos" points="466,232 411,50 677,15 726,167 660,183 720,374 531,432"/>
+                <polygon class="area area--act" data-area="escenario" points="676,191 729,372 789,354 729,177"/>
+                <polygon class="area area--serv" data-area="stands" points="360,273 340,62 399,50 466,283 380,304"/>
+                <polygon class="area area--serv" data-area="infantil" points="484,336 423,359 385,312 470,292"/>
+                <polygon class="area area--serv" data-area="food" points="426,366 487,345 523,435 498,444"/>
+                <rect class="area area--act" data-area="rampas" x="22.9" y="97.6" width="214.3" height="144.2"/>
+                <rect class="area area--act" data-area="carpa" x="19.6" y="379.3" width="214.3" height="120.8"/>
+              </svg>
+              <span class="map__ingreso" aria-hidden="true">Ingreso</span>
+              <button class="pin pin--act" type="button" data-pin="autos" data-area="autos" style="--x:49.07%;--y:14.71%;--i:0;--n:1"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Exhibición de autos</span></button>
+              <button class="pin pin--act" type="button" data-pin="rampas" data-area="rampas" style="--x:11.85%;--y:21.38%;--i:1;--n:0"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Rampas Hermanos Navarro</span></button>
+              <button class="pin pin--serv" type="button" data-pin="stands" data-area="stands" style="--x:37.04%;--y:26.65%;--i:2;--n:2"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Stands</span></button>
+              <button class="pin pin--act" type="button" data-pin="escenario" data-area="escenario" style="--x:67.87%;--y:33.70%;--i:3;--n:4"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Escenario</span></button>
+              <button class="pin pin--act" type="button" data-pin="motos" data-area="autos" style="--x:53.61%;--y:36.27%;--i:4;--n:3"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Exhibición de motos</span></button>
+              <button class="pin pin--serv" type="button" data-pin="infantil" data-area="infantil" style="--x:40.56%;--y:41.15%;--i:5;--n:5"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Zona infantil</span></button>
+              <button class="pin pin--serv" type="button" data-pin="foodtrucks" data-area="food" style="--x:44.63%;--y:50.64%;--i:6;--n:6"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Food trucks</span></button>
+              <button class="pin pin--acc" type="button" data-pin="ticketera" style="--x:77.04%;--y:52.95%;--i:7;--n:10"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Ticketera</span></button>
+              <button class="pin pin--act" type="button" data-pin="competencia" data-area="carpa" style="--x:16.30%;--y:56.16%;--i:8;--n:9"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Competencia N.S.E.</span></button>
+              <button class="pin pin--act" type="button" data-pin="carpa" data-area="carpa" style="--x:7.22%;--y:56.29%;--i:9;--n:8"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Carpa CMU</span></button>
+              <button class="pin pin--serv" type="button" data-pin="museo" style="--x:32.13%;--y:64.89%;--i:10;--n:7"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Museo de los Lápices</span></button>
+              <button class="pin pin--acc" type="button" data-pin="parking" style="--x:87.96%;--y:68.35%;--i:11;--n:11"><span class="pin__ico" aria-hidden="true"></span><span class="pin__label">Parking</span></button>
             </div>
-            <button class="btn btn--sm btn--ghost map__more" type="button" data-open-map>Ver todo el predio</button>
+            <div class="map__actions">
+              <a class="btn btn--sm" href="https://maps.app.goo.gl/nTCHQeRBFYTDDgB56" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="btn btn--sm btn--ghost" href="https://maps.app.goo.gl/sAt1VBr6KGjGbJ3T7" target="_blank" rel="noopener">Ver camping</a>
+              <button class="btn btn--sm btn--ghost" type="button" data-open-map>Ver mapa grande</button>
+            </div>
           </div>
 
-          <ul class="legend" aria-label="Zonas del predio">
-            <li><button type="button" data-zone-btn="1" aria-pressed="false"><b>1</b>Escenario</button></li>
-            <li><button type="button" data-zone-btn="2" aria-pressed="false"><b>2</b>Pista de motocross</button></li>
-            <li><button type="button" data-zone-btn="3" aria-pressed="false"><b>3</b>Exhibición autos y motos</button></li>
-            <li><button type="button" data-zone-btn="4" aria-pressed="false"><b>4</b>Zona audio car</button></li>
-            <li><button type="button" data-zone-btn="5" aria-pressed="false"><b>5</b>Merch / Comidas / Baños</button></li>
-            <li><button type="button" data-zone-btn="6" aria-pressed="false"><b>6</b>Entrada / Estacionamiento</button></li>
-            <li><button type="button" data-zone-btn="7" aria-pressed="false"><b>7</b>Camping</button></li>
-          </ul>
+          <div class="legend" aria-label="Referencias del mapa">
+            <div class="legend__group legend__group--serv">
+              <h3 class="legend__title">Servicios</h3>
+              <ul>
+                <li><button type="button" class="legend__item legend__item--serv" data-pin-btn="stands" aria-pressed="false"><span class="pin__ico" style="--n:2" aria-hidden="true"></span>Stands</button></li>
+                <li><button type="button" class="legend__item legend__item--serv" data-pin-btn="infantil" aria-pressed="false"><span class="pin__ico" style="--n:5" aria-hidden="true"></span>Zona infantil</button></li>
+                <li><button type="button" class="legend__item legend__item--serv" data-pin-btn="foodtrucks" aria-pressed="false"><span class="pin__ico" style="--n:6" aria-hidden="true"></span>Food trucks</button></li>
+                <li><button type="button" class="legend__item legend__item--serv" data-pin-btn="museo" aria-pressed="false"><span class="pin__ico" style="--n:7" aria-hidden="true"></span>Museo de los Lápices</button></li>
+              </ul>
+            </div>
+            <div class="legend__group legend__group--act">
+              <h3 class="legend__title">Actividades</h3>
+              <ul>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="rampas" aria-pressed="false"><span class="pin__ico" style="--n:0" aria-hidden="true"></span>Rampas Hermanos Navarro</button></li>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="autos" aria-pressed="false"><span class="pin__ico" style="--n:1" aria-hidden="true"></span>Exhibición de autos</button></li>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="motos" aria-pressed="false"><span class="pin__ico" style="--n:3" aria-hidden="true"></span>Exhibición de motos</button></li>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="escenario" aria-pressed="false"><span class="pin__ico" style="--n:4" aria-hidden="true"></span>Escenario</button></li>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="carpa" aria-pressed="false"><span class="pin__ico" style="--n:8" aria-hidden="true"></span>Carpa CMU</button></li>
+                <li><button type="button" class="legend__item legend__item--act" data-pin-btn="competencia" aria-pressed="false"><span class="pin__ico" style="--n:9" aria-hidden="true"></span>Competencia N.S.E.</button></li>
+              </ul>
+            </div>
+            <div class="legend__group legend__group--acc">
+              <h3 class="legend__title">Accesos</h3>
+              <ul>
+                <li><button type="button" class="legend__item legend__item--acc" data-pin-btn="ticketera" aria-pressed="false"><span class="pin__ico" style="--n:10" aria-hidden="true"></span>Ticketera</button></li>
+                <li><button type="button" class="legend__item legend__item--acc" data-pin-btn="parking" aria-pressed="false"><span class="pin__ico" style="--n:11" aria-hidden="true"></span>Parking</button></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
       <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-dialog-title">
         <div class="map-dialog__head">
-          <h2 id="map-dialog-title" class="display">Todo el predio</h2>
+          <h2 id="map-dialog-title" class="display">Mapa del predio</h2>
           <button class="icon-btn" type="button" data-close aria-label="Cerrar">×</button>
         </div>
-        <div class="map-dialog__body tex-tire"></div>
+        <div class="map-dialog__body"></div>
       </dialog>
     </section>
 

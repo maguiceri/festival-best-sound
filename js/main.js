@@ -46,44 +46,51 @@ const CONFIG = {
   tick();
 })();
 
-// Mapa: resaltar zona desde la leyenda
+// Mapa del predio: los puntos caen al verlo; la leyenda (y tocar un punto) los resalta
 (function map() {
-  const legend = document.querySelectorAll("[data-zone-btn]");
-  if (!legend.length) return;
+  const stage = document.querySelector(".map__stage");
+  if (!stage) return;
 
-  function setActive(n) {
-    document.querySelectorAll(".zone").forEach((z) => {
-      z.classList.toggle("is-active", z.dataset.zone === n);
-    });
-    legend.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zoneBtn === n)));
-  }
-
-  legend.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const n = btn.dataset.zoneBtn;
-      setActive(btn.getAttribute("aria-pressed") === "true" ? null : n);
-    });
-    btn.addEventListener("mouseenter", () => {
-      document.querySelectorAll(`.zone[data-zone="${btn.dataset.zoneBtn}"]`)
-        .forEach((z) => z.classList.add("is-active"));
-    });
-    btn.addEventListener("mouseleave", () => {
-      if (btn.getAttribute("aria-pressed") === "true") return;
-      document.querySelectorAll(`.zone[data-zone="${btn.dataset.zoneBtn}"]`)
-        .forEach((z) => z.classList.remove("is-active"));
-    });
-  });
-
-  // "Ver todo el predio": abre el mapa ampliado
+  // ampliado en un diálogo (copia del mapa)
   const dialog = document.getElementById("map-dialog");
   const open = document.querySelector("[data-open-map]");
   if (dialog && open) {
-    const body = dialog.querySelector(".map-dialog__body");
-    body.appendChild(document.querySelector(".map__grid").cloneNode(true));
+    const copy = stage.cloneNode(true);
+    copy.classList.add("is-in");
+    copy.querySelector(".map__img").loading = "eager";
+    dialog.querySelector(".map-dialog__body").appendChild(copy);
     open.addEventListener("click", () => dialog.showModal());
     dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   }
+
+  new IntersectionObserver((entries, io) => {
+    if (entries[0].isIntersecting) { stage.classList.add("is-in"); io.disconnect(); }
+  }, { threshold: 0.25 }).observe(stage);
+
+  const btns = document.querySelectorAll("[data-pin-btn]");
+  let current = null;
+  function show(key, on) {
+    document.querySelectorAll(`.pin[data-pin="${key}"]`).forEach((p) => {
+      p.classList.toggle("is-active", on);
+      const area = p.dataset.area;
+      if (area) p.closest(".map__stage").querySelectorAll(`.area[data-area="${area}"]`)
+        .forEach((a) => a.classList.toggle("is-active", on));
+    });
+  }
+  function select(key) {
+    if (current) show(current, false);
+    current = key === current ? null : key;
+    if (current) show(current, true);
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pinBtn === current)));
+  }
+  btns.forEach((btn) => {
+    const key = btn.dataset.pinBtn;
+    btn.addEventListener("click", () => select(key));
+    btn.addEventListener("mouseenter", () => show(key, true));
+    btn.addEventListener("mouseleave", () => { if (current !== key) show(key, false); });
+  });
+  document.querySelectorAll(".pin").forEach((p) => p.addEventListener("click", () => select(p.dataset.pin)));
 })();
 
 // Año en el footer
